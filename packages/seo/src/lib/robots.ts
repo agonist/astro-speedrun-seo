@@ -10,12 +10,12 @@ export const AI_CRAWLERS = [
   "Perplexity-User",
   "Google-Extended",
   "CCBot",
-] as const;
+] as const
 
 export interface RobotsOptions {
-  sitemapUrl: string;
-  disallow?: string[];
-  aiCrawlers?: readonly string[];
+  sitemapUrl: string
+  disallow?: string[]
+  aiCrawlers?: readonly string[]
 }
 
 /**
@@ -23,14 +23,18 @@ export interface RobotsOptions {
  * `disallow` paths under `User-agent: *` do NOT apply to the AI-crawler groups.
  */
 export function buildRobotsTxt(options: RobotsOptions): string {
-  const { sitemapUrl, disallow = [], aiCrawlers = AI_CRAWLERS } = options;
+  const { sitemapUrl, disallow = [], aiCrawlers = AI_CRAWLERS } = options
 
   const defaultBlock = [
     "User-agent: *",
-    ...(disallow.length ? disallow.map((path) => `Disallow: ${path}`) : ["Disallow:"]),
-  ].join("\n");
+    ...(disallow.length
+      ? disallow.map((path) => `Disallow: ${path}`)
+      : ["Disallow:"]),
+  ].join("\n")
 
-  const aiBlocks = aiCrawlers.map((bot) => `User-agent: ${bot}\nAllow: /`);
+  const aiBlocks = aiCrawlers.map((bot) => `User-agent: ${bot}\nAllow: /`)
 
-  return [defaultBlock, ...aiBlocks].join("\n\n") + `\n\nSitemap: ${sitemapUrl}\n`;
+  return (
+    [defaultBlock, ...aiBlocks].join("\n\n") + `\n\nSitemap: ${sitemapUrl}\n`
+  )
 }

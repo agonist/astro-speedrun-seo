@@ -1,12 +1,12 @@
-import type { APIContext } from "astro";
-import { buildFeed } from "@workspace/seo/lib/rss";
-import { en } from "../i18n/en";
-import { localePath } from "../i18n";
-import { getPosts, parseId } from "../lib/content";
-import { SITE } from "../site.config";
+import type { APIContext } from "astro"
+import { buildFeed } from "@workspace/seo/lib/rss"
+import { en } from "../i18n/en"
+import { localePath } from "../i18n"
+import { getPosts, parseId } from "../lib/content"
+import { SITE } from "../site.config"
 
 export async function GET(context: APIContext) {
-  const posts = await getPosts("en");
+  const posts = await getPosts("en")
   return buildFeed({
     title: SITE.name,
     description: en["site.description"],
@@ -18,5 +18,5 @@ export async function GET(context: APIContext) {
       pubDate: post.data.pubDate,
       link: localePath("en", `blog/${parseId(post.id).slug}`),
     })),
-  });
+  })
 }

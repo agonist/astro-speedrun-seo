@@ -1,17 +1,17 @@
-import type { Locale } from "../i18n/locales";
+import type { Locale } from "../i18n/locales"
 
 export interface GlossaryContent {
-  term: string;
-  definition: string;
+  term: string
+  definition: string
   /** Longer explanation; paragraphs separated by blank lines. */
-  body: string;
+  body: string
 }
 
 export interface GlossaryTermData {
-  slug: string;
+  slug: string
   /** Slugs of related terms, used for internal linking. */
-  related: string[];
-  i18n: { en: GlossaryContent } & Partial<Record<Locale, GlossaryContent>>;
+  related: string[]
+  i18n: { en: GlossaryContent } & Partial<Record<Locale, GlossaryContent>>
 }
 
 export const glossaryTerms: GlossaryTermData[] = [
@@ -111,4 +111,4 @@ export const glossaryTerms: GlossaryTermData[] = [
       },
     },
   },
-];
+]

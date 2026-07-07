@@ -7,4 +7,4 @@ export const SITE = {
   url: "https://speedrun-seo.example.com",
   name: "Speedrun",
   twitterHandle: "@speedrun",
-} as const;
+} as const

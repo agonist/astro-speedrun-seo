@@ -1,34 +1,39 @@
 ---
-import { getEntry, render, type CollectionEntry } from "astro:content";
-import { article, breadcrumbList } from "@workspace/seo/lib/json-ld";
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getAlternates, localePath, useTranslations, type Locale } from "../../i18n";
-import { parseId } from "../../lib/content";
-import { readingTime } from "../../lib/reading-time";
-import { SITE } from "../../site.config";
+import { getEntry, render, type CollectionEntry } from "astro:content"
+import { article, breadcrumbList } from "@workspace/seo/lib/json-ld"
+import BaseLayout from "../../layouts/BaseLayout.astro"
+import {
+  getAlternates,
+  localePath,
+  useTranslations,
+  type Locale,
+} from "../../i18n"
+import { parseId } from "../../lib/content"
+import { readingTime } from "../../lib/reading-time"
+import { SITE } from "../../site.config"
 
 interface Props {
-  locale: Locale;
-  post: CollectionEntry<"blog">;
-  availableLocales: Locale[];
+  locale: Locale
+  post: CollectionEntry<"blog">
+  availableLocales: Locale[]
 }
 
-const { locale, post, availableLocales } = Astro.props;
-const t = useTranslations(locale);
-const { locale: contentLocale, slug } = parseId(post.id);
+const { locale, post, availableLocales } = Astro.props
+const t = useTranslations(locale)
+const { locale: contentLocale, slug } = parseId(post.id)
 // Fallback pages (fr URL serving en content) canonicalize to the original.
-const isFallback = contentLocale !== locale;
-const author = await getEntry(post.data.author);
-const { Content } = await render(post);
-const minutes = readingTime(post.body ?? "");
-const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: "long" });
+const isFallback = contentLocale !== locale
+const author = await getEntry(post.data.author)
+const { Content } = await render(post)
+const minutes = readingTime(post.body ?? "")
+const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: "long" })
 
-const path = `blog/${slug}`;
-const url = new URL(localePath(locale, path), SITE.url).href;
+const path = `blog/${slug}`
+const url = new URL(localePath(locale, path), SITE.url).href
 const canonical = isFallback
   ? new URL(localePath(contentLocale, path), SITE.url).href
-  : undefined;
-const image = new URL(`/og/blog/${post.id}.png`, SITE.url).href;
+  : undefined
+const image = new URL(`/og/blog/${post.id}.png`, SITE.url).href
 
 const jsonLd = [
   article({
@@ -45,10 +50,13 @@ const jsonLd = [
   }),
   breadcrumbList([
     { name: t("nav.home"), url: new URL(localePath(locale), SITE.url).href },
-    { name: t("blog.title"), url: new URL(localePath(locale, "blog"), SITE.url).href },
+    {
+      name: t("blog.title"),
+      url: new URL(localePath(locale, "blog"), SITE.url).href,
+    },
     { name: post.data.title, url },
   ]),
-];
+]
 ---
 
 <BaseLayout
@@ -79,8 +87,12 @@ const jsonLd = [
           ))
         }
       </div>
-      <h1 class="mt-4 text-balance text-4xl font-bold tracking-tight">{post.data.title}</h1>
-      <div class="mt-4 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+      <h1 class="mt-4 text-4xl font-bold tracking-tight text-balance">
+        {post.data.title}
+      </h1>
+      <div
+        class="mt-4 flex flex-wrap items-center gap-2 text-sm text-muted-foreground"
+      >
         {
           author && (
             <span>

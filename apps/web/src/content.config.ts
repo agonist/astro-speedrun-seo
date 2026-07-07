@@ -1,8 +1,8 @@
-import { defineCollection, reference } from "astro:content";
-import { glob } from "astro/loaders";
-import { z } from "astro/zod";
-import { glossaryTerms } from "./data/glossary";
-import { locales } from "./i18n/locales";
+import { defineCollection, reference } from "astro:content"
+import { glob } from "astro/loaders"
+import { z } from "astro/zod"
+import { glossaryTerms } from "./data/glossary"
+import { locales } from "./i18n/locales"
 
 const blog = defineCollection({
   loader: glob({ pattern: "**/[^_]*.{md,mdx}", base: "./src/content/blog" }),
@@ -15,7 +15,7 @@ const blog = defineCollection({
     author: reference("authors"),
     draft: z.boolean().default(false),
   }),
-});
+})
 
 const authors = defineCollection({
   loader: glob({ pattern: "*.yaml", base: "./src/content/authors" }),
@@ -31,7 +31,7 @@ const authors = defineCollection({
       })
       .default({}),
   }),
-});
+})
 
 /**
  * The pSEO example: entries come from a typed TS dataset, one entry per
@@ -41,20 +41,20 @@ const glossary = defineCollection({
   loader: () => {
     // Fail the build on dangling `related` slugs — a typo would otherwise
     // silently drop the internal link on every page that references it.
-    const knownSlugs = new Set(glossaryTerms.map((term) => term.slug));
+    const knownSlugs = new Set(glossaryTerms.map((term) => term.slug))
     for (const term of glossaryTerms) {
       for (const related of term.related) {
         if (!knownSlugs.has(related)) {
           throw new Error(
-            `Glossary term "${term.slug}" references unknown related slug "${related}"`,
-          );
+            `Glossary term "${term.slug}" references unknown related slug "${related}"`
+          )
         }
       }
     }
     return glossaryTerms.flatMap((term) =>
       locales.flatMap((locale) => {
-        const content = term.i18n[locale];
-        if (!content) return [];
+        const content = term.i18n[locale]
+        if (!content) return []
         return [
           {
             id: `${locale}/${term.slug}`,
@@ -65,9 +65,9 @@ const glossary = defineCollection({
             body: content.body,
             related: term.related,
           },
-        ];
-      }),
-    );
+        ]
+      })
+    )
   },
   schema: z.object({
     slug: z.string(),
@@ -77,6 +77,6 @@ const glossary = defineCollection({
     body: z.string(),
     related: z.array(z.string()),
   }),
-});
+})
 
-export const collections = { blog, authors, glossary };
+export const collections = { blog, authors, glossary }

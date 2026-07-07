@@ -1,20 +1,20 @@
 ---
-import type { Alternate } from "../lib/types";
+import type { Alternate } from "../lib/types"
 
 interface Props {
-  title: string;
-  description: string;
-  siteName: string;
-  canonical: string;
+  title: string
+  description: string
+  siteName: string
+  canonical: string
   /** Absolute URL. Assumed 1200×630 (og:image:width/height are emitted with those values). */
-  image?: string;
-  type?: "website" | "article";
-  locale?: string;
-  alternates?: Alternate[];
-  noindex?: boolean;
-  twitterHandle?: string;
-  publishedTime?: string;
-  modifiedTime?: string;
+  image?: string
+  type?: "website" | "article"
+  locale?: string
+  alternates?: Alternate[]
+  noindex?: boolean
+  twitterHandle?: string
+  publishedTime?: string
+  modifiedTime?: string
 }
 
 const {
@@ -30,9 +30,9 @@ const {
   twitterHandle,
   publishedTime,
   modifiedTime,
-} = Astro.props;
+} = Astro.props
 
-const fullTitle = title === siteName ? title : `${title} · ${siteName}`;
+const fullTitle = title === siteName ? title : `${title} · ${siteName}`
 ---
 
 <title>{fullTitle}</title>
@@ -40,7 +40,11 @@ const fullTitle = title === siteName ? title : `${title} · ${siteName}`;
 <link rel="canonical" href={canonical} />
 {noindex && <meta name="robots" content="noindex" />}
 
-{alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+{
+  alternates.map((a) => (
+    <link rel="alternate" hreflang={a.hreflang} href={a.href} />
+  ))
+}
 
 <meta property="og:type" content={type} />
 <meta property="og:title" content={fullTitle} />

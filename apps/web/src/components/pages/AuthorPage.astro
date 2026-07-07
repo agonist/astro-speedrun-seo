@@ -1,23 +1,29 @@
 ---
-import type { CollectionEntry } from "astro:content";
-import { person } from "@workspace/seo/lib/json-ld";
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getAlternates, localePath, locales, useTranslations, type Locale } from "../../i18n";
-import { SITE } from "../../site.config";
-import PostCard from "../PostCard.astro";
+import type { CollectionEntry } from "astro:content"
+import { person } from "@workspace/seo/lib/json-ld"
+import BaseLayout from "../../layouts/BaseLayout.astro"
+import {
+  getAlternates,
+  localePath,
+  locales,
+  useTranslations,
+  type Locale,
+} from "../../i18n"
+import { SITE } from "../../site.config"
+import PostCard from "../PostCard.astro"
 
 interface Props {
-  locale: Locale;
-  author: CollectionEntry<"authors">;
-  posts: CollectionEntry<"blog">[];
+  locale: Locale
+  author: CollectionEntry<"authors">
+  posts: CollectionEntry<"blog">[]
 }
 
-const { locale, author, posts } = Astro.props;
-const t = useTranslations(locale);
-const bio = author.data.bio[locale] ?? author.data.bio.en;
-const path = `authors/${author.id}`;
-const url = new URL(localePath(locale, path), SITE.url).href;
-const socials = Object.entries(author.data.socials) as Array<[string, string]>;
+const { locale, author, posts } = Astro.props
+const t = useTranslations(locale)
+const bio = author.data.bio[locale] ?? author.data.bio.en
+const path = `authors/${author.id}`
+const url = new URL(localePath(locale, path), SITE.url).href
+const socials = Object.entries(author.data.socials) as Array<[string, string]>
 
 const jsonLd = [
   person({
@@ -26,7 +32,7 @@ const jsonLd = [
     description: bio,
     sameAs: socials.map(([, href]) => href),
   }),
-];
+]
 ---
 
 <BaseLayout
@@ -40,12 +46,19 @@ const jsonLd = [
   <section class="py-16">
     <header class="max-w-2xl">
       <h1 class="text-4xl font-bold tracking-tight">{author.data.name}</h1>
-      <p class="mt-1 text-sm font-medium text-muted-foreground">{author.data.role}</p>
+      <p class="mt-1 text-sm font-medium text-muted-foreground">
+        {author.data.role}
+      </p>
       <p class="mt-4 leading-7 text-muted-foreground">{bio}</p>
       <div class="mt-4 flex gap-4 text-sm">
         {
           socials.map(([network, href]) => (
-            <a href={href} rel="me noreferrer" target="_blank" class="capitalize hover:underline">
+            <a
+              href={href}
+              rel="me noreferrer"
+              target="_blank"
+              class="capitalize hover:underline"
+            >
               {network}
             </a>
           ))
@@ -53,7 +66,8 @@ const jsonLd = [
       </div>
     </header>
     <h2 class="mt-16 text-2xl font-semibold tracking-tight">
-      {t("authors.postsBy")} {author.data.name}
+      {t("authors.postsBy")}
+      {author.data.name}
     </h2>
     <div class="mt-8 grid gap-4 sm:grid-cols-2">
       {posts.map((post) => <PostCard locale={locale} post={post} />)}

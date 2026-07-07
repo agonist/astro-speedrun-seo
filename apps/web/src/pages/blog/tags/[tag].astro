@@ -1,20 +1,20 @@
 ---
-import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
-import TagPage from "../../../components/pages/TagPage.astro";
-import { getPosts, getTags } from "../../../lib/content";
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro"
+import TagPage from "../../../components/pages/TagPage.astro"
+import { getPosts, getTags } from "../../../lib/content"
 
 export const getStaticPaths = (async () => {
-  const tags = await getTags("en");
-  const posts = await getPosts("en");
+  const tags = await getTags("en")
+  const posts = await getPosts("en")
   return [...tags.keys()].map((tag) => ({
     params: { tag },
     props: { posts: posts.filter((post) => post.data.tags.includes(tag)) },
-  }));
-}) satisfies GetStaticPaths;
+  }))
+}) satisfies GetStaticPaths
 
-type Props = InferGetStaticPropsType<typeof getStaticPaths>;
-const { posts } = Astro.props;
-const { tag } = Astro.params;
+type Props = InferGetStaticPropsType<typeof getStaticPaths>
+const { posts } = Astro.props
+const { tag } = Astro.params
 ---
 
 <TagPage locale="en" tag={tag} posts={posts} />

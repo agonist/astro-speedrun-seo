@@ -1,19 +1,19 @@
 ---
-import type { CollectionEntry } from "astro:content";
-import { localePath, useTranslations, type Locale } from "../i18n";
-import { parseId } from "../lib/content";
-import { readingTime } from "../lib/reading-time";
+import type { CollectionEntry } from "astro:content"
+import { localePath, useTranslations, type Locale } from "../i18n"
+import { parseId } from "../lib/content"
+import { readingTime } from "../lib/reading-time"
 
 interface Props {
-  locale: Locale;
-  post: CollectionEntry<"blog">;
+  locale: Locale
+  post: CollectionEntry<"blog">
 }
 
-const { locale, post } = Astro.props;
-const t = useTranslations(locale);
-const { slug } = parseId(post.id);
-const minutes = readingTime(post.body ?? "");
-const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: "long" });
+const { locale, post } = Astro.props
+const t = useTranslations(locale)
+const { slug } = parseId(post.id)
+const minutes = readingTime(post.body ?? "")
+const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: "long" })
 ---
 
 <article
@@ -27,7 +27,10 @@ const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: "long" });
     <span>{minutes} {t("blog.readingTime")}</span>
   </div>
   <h3 class="text-lg font-semibold tracking-tight">
-    <a href={localePath(locale, `blog/${slug}`)} class="after:absolute after:inset-0">
+    <a
+      href={localePath(locale, `blog/${slug}`)}
+      class="after:absolute after:inset-0"
+    >
       {post.data.title}
     </a>
   </h3>

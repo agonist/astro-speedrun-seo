@@ -1,15 +1,15 @@
 ---
-import { defaultLocale, useTranslations, type Locale } from "../i18n";
-import { SITE } from "../site.config";
+import { defaultLocale, useTranslations, type Locale } from "../i18n"
+import { SITE } from "../site.config"
 
 interface Props {
-  locale: Locale;
+  locale: Locale
 }
 
-const { locale } = Astro.props;
-const t = useTranslations(locale);
-const year = new Date().getFullYear();
-const rssHref = locale === defaultLocale ? "/rss.xml" : `/${locale}/rss.xml`;
+const { locale } = Astro.props
+const t = useTranslations(locale)
+const year = new Date().getFullYear()
+const rssHref = locale === defaultLocale ? "/rss.xml" : `/${locale}/rss.xml`
 ---
 
 <footer class="mt-24 border-t border-border">

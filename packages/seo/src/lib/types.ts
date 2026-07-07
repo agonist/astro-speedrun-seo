@@ -1,4 +1,4 @@
 export interface Alternate {
-  hreflang: string;
-  href: string;
+  hreflang: string
+  href: string
 }

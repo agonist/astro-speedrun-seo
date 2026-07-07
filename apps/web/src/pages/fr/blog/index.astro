@@ -1,8 +1,8 @@
 ---
-import BlogIndexPage from "../../../components/pages/BlogIndexPage.astro";
-import { firstBlogPage, getPosts } from "../../../lib/content";
+import BlogIndexPage from "../../../components/pages/BlogIndexPage.astro"
+import { firstBlogPage, getPosts } from "../../../lib/content"
 
-const page = firstBlogPage("fr", await getPosts("fr"));
+const page = firstBlogPage("fr", await getPosts("fr"))
 ---
 
 <BlogIndexPage locale="fr" page={page} />

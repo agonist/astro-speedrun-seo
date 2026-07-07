@@ -1,16 +1,22 @@
 ---
-import type { CollectionEntry } from "astro:content";
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getAlternates, localePath, locales, useTranslations, type Locale } from "../../i18n";
-import { SITE } from "../../site.config";
+import type { CollectionEntry } from "astro:content"
+import BaseLayout from "../../layouts/BaseLayout.astro"
+import {
+  getAlternates,
+  localePath,
+  locales,
+  useTranslations,
+  type Locale,
+} from "../../i18n"
+import { SITE } from "../../site.config"
 
 interface Props {
-  locale: Locale;
-  entries: CollectionEntry<"glossary">[];
+  locale: Locale
+  entries: CollectionEntry<"glossary">[]
 }
 
-const { locale, entries } = Astro.props;
-const t = useTranslations(locale);
+const { locale, entries } = Astro.props
+const t = useTranslations(locale)
 ---
 
 <BaseLayout
@@ -22,7 +28,9 @@ const t = useTranslations(locale);
 >
   <section class="py-16">
     <h1 class="text-4xl font-bold tracking-tight">{t("glossary.title")}</h1>
-    <p class="mt-3 max-w-2xl text-muted-foreground">{t("glossary.description")}</p>
+    <p class="mt-3 max-w-2xl text-muted-foreground">
+      {t("glossary.description")}
+    </p>
     <div class="mt-10 grid gap-4 sm:grid-cols-2">
       {
         entries.map((entry) => (
@@ -31,7 +39,9 @@ const t = useTranslations(locale);
             class="rounded-lg border border-border p-6 transition-colors hover:bg-muted/50"
           >
             <h2 class="font-semibold tracking-tight">{entry.data.term}</h2>
-            <p class="mt-2 text-sm text-muted-foreground">{entry.data.definition}</p>
+            <p class="mt-2 text-sm text-muted-foreground">
+              {entry.data.definition}
+            </p>
           </a>
         ))
       }

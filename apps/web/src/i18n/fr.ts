@@ -1,4 +1,4 @@
-import type { en } from "./en";
+import type { en } from "./en"
 
 export const fr: Record<keyof typeof en, string> = {
   "site.description":
@@ -69,4 +69,4 @@ export const fr: Record<keyof typeof en, string> = {
   "notFound.title": "Page introuvable",
   "notFound.body": "La page que vous cherchez n'existe pas ou a été déplacée.",
   "notFound.home": "Retour à l'accueil",
-};
+}

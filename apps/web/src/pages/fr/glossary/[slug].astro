@@ -1,20 +1,27 @@
 ---
-import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
-import GlossaryTermPage from "../../../components/pages/GlossaryTermPage.astro";
-import { getGlossaryEntries, getGlossaryLocales } from "../../../lib/content";
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro"
+import GlossaryTermPage from "../../../components/pages/GlossaryTermPage.astro"
+import { getGlossaryEntries, getGlossaryLocales } from "../../../lib/content"
 
 export const getStaticPaths = (async () => {
-  const entries = await getGlossaryEntries("fr");
+  const entries = await getGlossaryEntries("fr")
   return Promise.all(
     entries.map(async (entry) => ({
       params: { slug: entry.data.slug },
-      props: { entry, availableLocales: await getGlossaryLocales(entry.data.slug) },
-    })),
-  );
-}) satisfies GetStaticPaths;
+      props: {
+        entry,
+        availableLocales: await getGlossaryLocales(entry.data.slug),
+      },
+    }))
+  )
+}) satisfies GetStaticPaths
 
-type Props = InferGetStaticPropsType<typeof getStaticPaths>;
-const { entry, availableLocales } = Astro.props;
+type Props = InferGetStaticPropsType<typeof getStaticPaths>
+const { entry, availableLocales } = Astro.props
 ---
 
-<GlossaryTermPage locale="fr" entry={entry} availableLocales={availableLocales} />
+<GlossaryTermPage
+  locale="fr"
+  entry={entry}
+  availableLocales={availableLocales}
+/>

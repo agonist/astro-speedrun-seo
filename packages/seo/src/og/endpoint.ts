@@ -1,17 +1,17 @@
-import type { APIRoute } from "astro";
-import { renderOgImage } from "./render";
-import type { OgNode } from "./template";
+import type { APIRoute } from "astro"
+import { renderOgImage } from "./render"
+import type { OgNode } from "./template"
 
 export interface OgPath<P> {
-  params: Record<string, string | undefined>;
-  props: P;
+  params: Record<string, string | undefined>
+  props: P
 }
 
 export interface OgEndpointOptions<P> {
   /** Enumerate every image to prerender (same shape as getStaticPaths results). */
-  paths: () => Array<OgPath<P>> | Promise<Array<OgPath<P>>>;
+  paths: () => Array<OgPath<P>> | Promise<Array<OgPath<P>>>
   /** Build the satori node tree for one image. */
-  template: (props: P) => OgNode;
+  template: (props: P) => OgNode
 }
 
 /**
@@ -21,11 +21,11 @@ export interface OgEndpointOptions<P> {
  * In `server`/`hybrid` output, also add `export const prerender = true;` (implicit in static output).
  */
 export function createOgImageEndpoint<P>(options: OgEndpointOptions<P>): {
-  getStaticPaths: () => Array<OgPath<P>> | Promise<Array<OgPath<P>>>;
-  GET: APIRoute;
+  getStaticPaths: () => Array<OgPath<P>> | Promise<Array<OgPath<P>>>
+  GET: APIRoute
 } {
   return {
     getStaticPaths: () => options.paths(),
     GET: ({ props }) => renderOgImage(options.template(props as P)),
-  };
+  }
 }

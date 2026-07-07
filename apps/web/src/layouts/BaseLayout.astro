@@ -1,33 +1,33 @@
 ---
-import "../styles/global.css";
-import "@fontsource-variable/inter";
-import JsonLd from "@workspace/seo/components/JsonLd";
-import Seo from "@workspace/seo/components/Seo";
-import { webSite } from "@workspace/seo/lib/json-ld";
-import type { Alternate } from "@workspace/seo/lib/types";
-import type { Thing, WithContext } from "schema-dts";
-import Footer from "../components/Footer.astro";
-import Header from "../components/Header.astro";
-import { defaultLocale, locales, useTranslations, type Locale } from "../i18n";
-import { SITE } from "../site.config";
+import "../styles/global.css"
+import "@fontsource-variable/inter"
+import JsonLd from "@workspace/seo/components/JsonLd"
+import Seo from "@workspace/seo/components/Seo"
+import { webSite } from "@workspace/seo/lib/json-ld"
+import type { Alternate } from "@workspace/seo/lib/types"
+import type { Thing, WithContext } from "schema-dts"
+import Footer from "../components/Footer.astro"
+import Header from "../components/Header.astro"
+import { defaultLocale, locales, useTranslations, type Locale } from "../i18n"
+import { SITE } from "../site.config"
 
 export interface Props {
-  locale: Locale;
-  title: string;
-  description: string;
+  locale: Locale
+  title: string
+  description: string
   /** Current path without locale prefix (e.g. "blog/my-post"), for the locale switcher. */
-  switcherPath: string;
+  switcherPath: string
   /** Locales where a real translation of this page exists (drives the switcher). */
-  availableLocales?: Locale[];
-  alternates?: Alternate[];
-  image?: string;
-  type?: "website" | "article";
+  availableLocales?: Locale[]
+  alternates?: Alternate[]
+  image?: string
+  type?: "website" | "article"
   /** Override the self-referencing canonical (used by locale-fallback pages). */
-  canonical?: string;
-  noindex?: boolean;
-  publishedTime?: string;
-  modifiedTime?: string;
-  jsonLd?: Array<Thing | WithContext<Thing>>;
+  canonical?: string
+  noindex?: boolean
+  publishedTime?: string
+  modifiedTime?: string
+  jsonLd?: Array<Thing | WithContext<Thing>>
 }
 
 const {
@@ -44,11 +44,11 @@ const {
   publishedTime,
   modifiedTime,
   jsonLd = [],
-} = Astro.props;
+} = Astro.props
 
-const t = useTranslations(locale);
-const canonicalUrl = canonical ?? new URL(Astro.url.pathname, SITE.url).href;
-const rssHref = locale === defaultLocale ? "/rss.xml" : `/${locale}/rss.xml`;
+const t = useTranslations(locale)
+const canonicalUrl = canonical ?? new URL(Astro.url.pathname, SITE.url).href
+const rssHref = locale === defaultLocale ? "/rss.xml" : `/${locale}/rss.xml`
 ---
 
 <!doctype html>
@@ -59,7 +59,12 @@ const rssHref = locale === defaultLocale ? "/rss.xml" : `/${locale}/rss.xml`;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="alternate" type="application/rss+xml" title={SITE.name} href={rssHref} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={SITE.name}
+      href={rssHref}
+    />
     <Seo
       title={title}
       description={description}
@@ -75,12 +80,22 @@ const rssHref = locale === defaultLocale ? "/rss.xml" : `/${locale}/rss.xml`;
       modifiedTime={modifiedTime}
     />
     <JsonLd
-      data={webSite({ name: SITE.name, url: SITE.url, description: t("site.description") })}
+      data={webSite({
+        name: SITE.name,
+        url: SITE.url,
+        description: t("site.description"),
+      })}
     />
     {jsonLd.map((data) => <JsonLd data={data} />)}
   </head>
-  <body class="flex min-h-dvh flex-col bg-background text-foreground antialiased">
-    <Header locale={locale} switcherPath={switcherPath} availableLocales={availableLocales} />
+  <body
+    class="flex min-h-dvh flex-col bg-background text-foreground antialiased"
+  >
+    <Header
+      locale={locale}
+      switcherPath={switcherPath}
+      availableLocales={availableLocales}
+    />
     <main class="mx-auto w-full max-w-5xl flex-1 px-6">
       <slot />
     </main>

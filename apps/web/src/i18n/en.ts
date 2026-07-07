@@ -65,6 +65,7 @@ export const en = {
     "To make it yours: edit src/site.config.ts, replace the sample content in src/content and src/data, and adjust the dictionaries in src/i18n.",
 
   "notFound.title": "Page not found",
-  "notFound.body": "The page you are looking for does not exist or has been moved.",
+  "notFound.body":
+    "The page you are looking for does not exist or has been moved.",
   "notFound.home": "Back to home",
-} as const;
+} as const

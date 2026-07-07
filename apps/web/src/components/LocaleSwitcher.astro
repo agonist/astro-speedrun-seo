@@ -1,14 +1,14 @@
 ---
-import { localePath, locales, useTranslations, type Locale } from "../i18n";
+import { localePath, locales, useTranslations, type Locale } from "../i18n"
 
 interface Props {
-  locale: Locale;
-  switcherPath: string;
-  availableLocales: Locale[];
+  locale: Locale
+  switcherPath: string
+  availableLocales: Locale[]
 }
 
-const { locale, switcherPath, availableLocales } = Astro.props;
-const t = useTranslations(locale);
+const { locale, switcherPath, availableLocales } = Astro.props
+const t = useTranslations(locale)
 
 // Link to the same page in the other locale when it exists, otherwise to its home.
 const targets = locales.map((target) => ({
@@ -17,7 +17,7 @@ const targets = locales.map((target) => ({
     ? localePath(target, switcherPath)
     : localePath(target),
   current: target === locale,
-}));
+}))
 ---
 
 <nav
@@ -27,17 +27,19 @@ const targets = locales.map((target) => ({
   {
     targets.map((target) =>
       target.current ? (
-        <span class="rounded bg-muted px-2 py-1 font-semibold uppercase">{target.locale}</span>
+        <span class="rounded bg-muted px-2 py-1 font-semibold uppercase">
+          {target.locale}
+        </span>
       ) : (
         <a
           href={target.href}
           rel="alternate"
           hreflang={target.locale}
-          class="rounded px-2 py-1 uppercase text-muted-foreground hover:text-foreground"
+          class="rounded px-2 py-1 text-muted-foreground uppercase hover:text-foreground"
         >
           {target.locale}
         </a>
-      ),
+      )
     )
   }
 </nav>

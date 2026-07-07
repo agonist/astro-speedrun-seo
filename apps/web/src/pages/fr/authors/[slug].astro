@@ -1,17 +1,22 @@
 ---
-import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
-import { getCollection } from "astro:content";
-import AuthorPage from "../../../components/pages/AuthorPage.astro";
-import { getPosts } from "../../../lib/content";
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro"
+import { getCollection } from "astro:content"
+import AuthorPage from "../../../components/pages/AuthorPage.astro"
+import { getPosts } from "../../../lib/content"
 
 export const getStaticPaths = (async () => {
-  const authors = await getCollection("authors");
-  return authors.map((author) => ({ params: { slug: author.id }, props: { author } }));
-}) satisfies GetStaticPaths;
+  const authors = await getCollection("authors")
+  return authors.map((author) => ({
+    params: { slug: author.id },
+    props: { author },
+  }))
+}) satisfies GetStaticPaths
 
-type Props = InferGetStaticPropsType<typeof getStaticPaths>;
-const { author } = Astro.props;
-const posts = (await getPosts("fr")).filter((post) => post.data.author.id === author.id);
+type Props = InferGetStaticPropsType<typeof getStaticPaths>
+const { author } = Astro.props
+const posts = (await getPosts("fr")).filter(
+  (post) => post.data.author.id === author.id
+)
 ---
 
 <AuthorPage locale="fr" author={author} posts={posts} />

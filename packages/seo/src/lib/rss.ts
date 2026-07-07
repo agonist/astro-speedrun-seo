@@ -1,14 +1,14 @@
-import rss, { type RSSFeedItem } from "@astrojs/rss";
+import rss, { type RSSFeedItem } from "@astrojs/rss"
 
-export type { RSSFeedItem };
+export type { RSSFeedItem }
 
 export interface FeedOptions {
-  title: string;
-  description: string;
-  site: string | URL;
+  title: string
+  description: string
+  site: string | URL
   /** RSS <language> value, e.g. "en" or "fr". */
-  language: string;
-  items: RSSFeedItem[];
+  language: string
+  items: RSSFeedItem[]
 }
 
 export function buildFeed(options: FeedOptions): Promise<Response> {
@@ -18,5 +18,5 @@ export function buildFeed(options: FeedOptions): Promise<Response> {
     site: options.site,
     items: options.items,
     customData: `<language>${options.language}</language>`,
-  });
+  })
 }
