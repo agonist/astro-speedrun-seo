@@ -1,7 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
-import { Resvg } from "@resvg/resvg-js";
-import satori from "satori";
+import type { Resvg as ResvgType } from "@resvg/resvg-js";
 import type { OgNode } from "./template";
 
 export const OG_WIDTH = 1200;
@@ -32,6 +31,13 @@ function loadFonts(): Promise<FontEntry[]> {
 }
 
 export async function renderOgImage(node: OgNode): Promise<Response> {
+  // Use createRequire so Vite never statically analyses or bundles these CJS
+  // packages that contain native .node binaries.
+  const _require = createRequire(import.meta.url);
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const satori = (await import("satori")).default;
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { Resvg } = _require("@resvg/resvg-js") as { Resvg: typeof ResvgType };
   const svg = await satori(node as unknown as Parameters<typeof satori>[0], {
     width: OG_WIDTH,
     height: OG_HEIGHT,
