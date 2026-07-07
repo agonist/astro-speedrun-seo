@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["typescript", "unicorn", "react", "import"],
+  "plugins": ["oxc", "typescript", "unicorn", "react", "import"],
   "env": { "browser": true },
   "categories": {
     "correctness": "error",
@@ -8,7 +8,8 @@
   },
   "rules": {
     "react/rules-of-hooks": "error",
-    "react/exhaustive-deps": "warn"
+    "react/exhaustive-deps": "warn",
+    "react/react-in-jsx-scope": "off"
   },
   "ignorePatterns": ["**/dist/**", "**/.astro/**"]
 }
