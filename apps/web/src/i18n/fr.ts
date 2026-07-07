@@ -6,6 +6,7 @@ export const fr: Record<keyof typeof en, string> = {
   "site.tagline": "Lancez des sites SEO programmatiques à toute vitesse",
 
   "nav.home": "Accueil",
+  "nav.languageSwitcher": "Langue",
   "nav.blog": "Blog",
   "nav.glossary": "Glossaire",
   "nav.about": "À propos",

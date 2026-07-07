@@ -1,5 +1,5 @@
 ---
-import { localePath, locales, type Locale } from "../i18n";
+import { localePath, locales, useTranslations, type Locale } from "../i18n";
 
 interface Props {
   locale: Locale;
@@ -8,6 +8,7 @@ interface Props {
 }
 
 const { locale, switcherPath, availableLocales } = Astro.props;
+const t = useTranslations(locale);
 
 // Link to the same page in the other locale when it exists, otherwise to its home.
 const targets = locales.map((target) => ({
@@ -19,9 +20,9 @@ const targets = locales.map((target) => ({
 }));
 ---
 
-<div
+<nav
   class="flex items-center gap-1 rounded-md border border-border p-0.5 text-xs"
-  aria-label="Language"
+  aria-label={t("nav.languageSwitcher")}
 >
   {
     targets.map((target) =>
@@ -39,4 +40,4 @@ const targets = locales.map((target) => ({
       ),
     )
   }
-</div>
+</nav>

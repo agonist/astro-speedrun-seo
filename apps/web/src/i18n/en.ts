@@ -4,6 +4,7 @@ export const en = {
   "site.tagline": "Ship programmatic SEO sites at speed",
 
   "nav.home": "Home",
+  "nav.languageSwitcher": "Language",
   "nav.blog": "Blog",
   "nav.glossary": "Glossary",
   "nav.about": "About",
