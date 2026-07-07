@@ -1,0 +1,86 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { breadcrumbList } from "@workspace/seo/lib/json-ld";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getAlternates, localePath, useTranslations, type Locale } from "../../i18n";
+import { getGlossaryEntries } from "../../lib/content";
+import { SITE } from "../../site.config";
+
+interface Props {
+  locale: Locale;
+  entry: CollectionEntry<"glossary">;
+  availableLocales: Locale[];
+}
+
+const { locale, entry, availableLocales } = Astro.props;
+const t = useTranslations(locale);
+// Fallback pages (fr URL serving en content) canonicalize to the original.
+const isFallback = entry.data.locale !== locale;
+const path = `glossary/${entry.data.slug}`;
+const url = new URL(localePath(locale, path), SITE.url).href;
+const canonical = isFallback
+  ? new URL(localePath(entry.data.locale, path), SITE.url).href
+  : undefined;
+const image = new URL(`/og/glossary/${entry.id}.png`, SITE.url).href;
+const paragraphs = entry.data.body.split("\n\n");
+
+const localeEntries = await getGlossaryEntries(locale);
+const related = localeEntries.filter((candidate) =>
+  entry.data.related.includes(candidate.data.slug),
+);
+
+const jsonLd = [
+  breadcrumbList([
+    { name: t("nav.home"), url: new URL(localePath(locale), SITE.url).href },
+    { name: t("glossary.title"), url: new URL(localePath(locale, "glossary"), SITE.url).href },
+    { name: entry.data.term, url },
+  ]),
+];
+---
+
+<BaseLayout
+  locale={locale}
+  title={entry.data.term}
+  description={entry.data.definition}
+  switcherPath={path}
+  availableLocales={availableLocales}
+  alternates={getAlternates(path, availableLocales, SITE.url)}
+  image={image}
+  type="article"
+  canonical={canonical}
+  jsonLd={jsonLd}
+>
+  <article class="mx-auto max-w-2xl py-16">
+    <nav class="text-sm">
+      <a href={localePath(locale, "glossary")} class="text-muted-foreground hover:text-foreground">
+        ← {t("glossary.back")}
+      </a>
+    </nav>
+    <h1 class="mt-6 text-4xl font-bold tracking-tight">{entry.data.term}</h1>
+    <p class="mt-4 text-lg leading-7 text-muted-foreground">{entry.data.definition}</p>
+    <div class="mt-8 space-y-6">
+      {paragraphs.map((paragraph) => <p class="leading-7">{paragraph}</p>)}
+    </div>
+    {
+      related.length > 0 && (
+        <aside class="mt-12 rounded-lg border border-border p-6">
+          <h2 class="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+            {t("glossary.related")}
+          </h2>
+          <ul class="mt-3 flex flex-wrap gap-2">
+            {related.map((relatedEntry) => (
+              <li>
+                <a
+                  href={localePath(locale, `glossary/${relatedEntry.data.slug}`)}
+                  class="rounded-full border border-border px-3 py-1 text-sm hover:bg-muted"
+                >
+                  {relatedEntry.data.term}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )
+    }
+  </article>
+</BaseLayout>

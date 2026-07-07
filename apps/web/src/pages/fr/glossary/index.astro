@@ -1,0 +1,8 @@
+---
+import GlossaryIndexPage from "../../../components/pages/GlossaryIndexPage.astro";
+import { getGlossaryEntries } from "../../../lib/content";
+
+const entries = await getGlossaryEntries("fr");
+---
+
+<GlossaryIndexPage locale="fr" entries={entries} />
