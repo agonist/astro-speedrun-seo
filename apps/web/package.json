@@ -16,13 +16,9 @@
     "@astrojs/mdx": "^6.0.3",
     "@astrojs/react": "^5",
     "@astrojs/sitemap": "^3.7.3",
-    "@fontsource-variable/inter": "^5.2.8",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
     "@workspace/seo": "workspace:*",
     "@workspace/ui": "workspace:*",
     "astro": "^6",
-    "lucide-react": "^1.23.0",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "schema-dts": "^2.0.0"
@@ -32,6 +28,8 @@
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4",
     "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
     "oxlint": "^1.73.0",
     "typescript": "~6"
   }

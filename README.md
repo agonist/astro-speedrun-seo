@@ -36,7 +36,7 @@ pnpm dev
 
 Copy the glossary pattern: a typed dataset in `src/data/`, a collection in
 `src/content.config.ts`, two route files per locale, and an OG endpoint under
-`src/pages/og/`. Sitemap, hreflang and llms.txt pick it up automatically.
+`src/pages/og/`. Sitemap and hreflang pick it up automatically; add the new section to `src/pages/llms.txt.ts`.
 
 ## Adding a locale
 
