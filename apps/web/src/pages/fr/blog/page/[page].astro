@@ -1,16 +1,28 @@
 ---
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
 import BlogIndexPage from "../../../../components/pages/BlogIndexPage.astro";
-import { getPosts } from "../../../../lib/content";
+import { getPosts, POSTS_PER_PAGE } from "../../../../lib/content";
+import { localePath } from "../../../../i18n";
 
 export const getStaticPaths = (async ({ paginate }) => {
-  const paginated = paginate(await getPosts("fr"), { pageSize: 9 });
+  const paginated = paginate(await getPosts("fr"), { pageSize: POSTS_PER_PAGE });
   // Page 1 is served by /fr/blog/index.astro.
   return paginated.filter((p) => p.params.page !== "1");
 }) satisfies GetStaticPaths;
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { page } = Astro.props;
+
+// paginate() links page 2 back to /fr/blog/page/1, which is never built; page 1 lives at /fr/blog/.
+const base = localePath("fr", "blog");
+const fixedPage = {
+  ...page,
+  url: {
+    ...page.url,
+    prev: page.currentPage === 2 ? base : page.url.prev,
+    first: base,
+  },
+};
 ---
 
-<BlogIndexPage locale="fr" page={page} />
+<BlogIndexPage locale="fr" page={fixedPage} />

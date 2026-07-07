@@ -1,5 +1,38 @@
+import type { Page } from "astro";
 import { getCollection, type CollectionEntry } from "astro:content";
 import { defaultLocale, locales, type Locale } from "../i18n/locales";
+import { localePath } from "../i18n";
+
+export const POSTS_PER_PAGE = 9;
+
+/**
+ * Hand-built Page object for the blog index (page 1 lives at /blog/, not
+ * /blog/page/1, to avoid colliding with post slugs).
+ */
+export function firstBlogPage(
+  locale: Locale,
+  posts: CollectionEntry<"blog">[],
+): Page<CollectionEntry<"blog">> {
+  const base = localePath(locale, "blog");
+  const data = posts.slice(0, POSTS_PER_PAGE);
+  const lastPage = Math.max(1, Math.ceil(posts.length / POSTS_PER_PAGE));
+  return {
+    data,
+    start: 0,
+    end: data.length - 1,
+    size: POSTS_PER_PAGE,
+    total: posts.length,
+    currentPage: 1,
+    lastPage,
+    url: {
+      current: base,
+      prev: undefined,
+      next: lastPage > 1 ? `${base}page/2/` : undefined,
+      first: undefined,
+      last: lastPage > 1 ? `${base}page/${lastPage}/` : undefined,
+    },
+  };
+}
 
 /** Split a per-locale entry id like "en/my-post" into its parts. */
 export function parseId(id: string): { locale: Locale; slug: string } {

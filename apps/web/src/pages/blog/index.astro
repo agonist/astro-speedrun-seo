@@ -1,30 +1,8 @@
 ---
-import type { Page } from "astro";
-import type { CollectionEntry } from "astro:content";
 import BlogIndexPage from "../../components/pages/BlogIndexPage.astro";
-import { getPosts } from "../../lib/content";
+import { firstBlogPage, getPosts } from "../../lib/content";
 
-const POSTS_PER_PAGE = 9;
-const posts = await getPosts("en");
-const pageData = posts.slice(0, POSTS_PER_PAGE);
-
-// Hand-built Page object for page 1 (page 2+ lives at /blog/page/[page]).
-const page: Page<CollectionEntry<"blog">> = {
-  data: pageData,
-  start: 0,
-  end: pageData.length - 1,
-  size: POSTS_PER_PAGE,
-  total: posts.length,
-  currentPage: 1,
-  lastPage: Math.max(1, Math.ceil(posts.length / POSTS_PER_PAGE)),
-  url: {
-    current: "/blog/",
-    prev: undefined,
-    next: posts.length > POSTS_PER_PAGE ? "/blog/page/2/" : undefined,
-    first: "/blog/",
-    last: undefined,
-  },
-};
+const page = firstBlogPage("en", await getPosts("en"));
 ---
 
 <BlogIndexPage locale="en" page={page} />
