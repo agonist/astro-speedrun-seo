@@ -38,8 +38,20 @@ const authors = defineCollection({
  * (locale, term) pair that actually has content. Entry id: "<locale>/<slug>".
  */
 const glossary = defineCollection({
-  loader: () =>
-    glossaryTerms.flatMap((term) =>
+  loader: () => {
+    // Fail the build on dangling `related` slugs — a typo would otherwise
+    // silently drop the internal link on every page that references it.
+    const knownSlugs = new Set(glossaryTerms.map((term) => term.slug));
+    for (const term of glossaryTerms) {
+      for (const related of term.related) {
+        if (!knownSlugs.has(related)) {
+          throw new Error(
+            `Glossary term "${term.slug}" references unknown related slug "${related}"`,
+          );
+        }
+      }
+    }
+    return glossaryTerms.flatMap((term) =>
       locales.flatMap((locale) => {
         const content = term.i18n[locale];
         if (!content) return [];
@@ -55,7 +67,8 @@ const glossary = defineCollection({
           },
         ];
       }),
-    ),
+    );
+  },
   schema: z.object({
     slug: z.string(),
     locale: z.enum(locales),
