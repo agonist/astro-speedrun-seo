@@ -25,31 +25,6 @@ export default defineConfig({
     }),
   ],
   vite: {
-    plugins: [
-      tailwindcss(),
-      {
-        // Prevent Rollup/Vite from trying to parse native .node binaries.
-        name: "native-addon-stub",
-        enforce: "pre",
-        load(id) {
-          if (id.endsWith(".node")) {
-            // Return a stub that uses dynamic require at runtime.
-            return `
-import { createRequire } from 'node:module';
-const _require = createRequire(import.meta.url);
-const _mod = _require(${JSON.stringify(id)});
-export default _mod;
-`;
-          }
-          return null;
-        },
-      },
-    ],
-    ssr: {
-      external: ["@resvg/resvg-js", "satori"],
-    },
-    optimizeDeps: {
-      exclude: ["@resvg/resvg-js", "satori"],
-    },
+    plugins: [tailwindcss()],
   },
 });
