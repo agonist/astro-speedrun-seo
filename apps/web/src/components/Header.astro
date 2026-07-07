@@ -1,0 +1,44 @@
+---
+import { localePath, useTranslations, type Locale } from "../i18n";
+import { SITE } from "../site.config";
+import LocaleSwitcher from "./LocaleSwitcher.astro";
+
+interface Props {
+  locale: Locale;
+  switcherPath: string;
+  availableLocales: Locale[];
+}
+
+const { locale, switcherPath, availableLocales } = Astro.props;
+// oxlint-disable-next-line react-hooks/rules-of-hooks -- Astro component, not React
+const t = useTranslations(locale);
+
+const nav = [
+  { href: localePath(locale, "blog"), label: t("nav.blog") },
+  { href: localePath(locale, "glossary"), label: t("nav.glossary") },
+  { href: localePath(locale, "about"), label: t("nav.about") },
+];
+---
+
+<header class="border-b border-border">
+  <div class="mx-auto flex h-16 w-full max-w-5xl items-center justify-between px-6">
+    <a href={localePath(locale)} class="text-lg font-bold tracking-tight">{SITE.name}</a>
+    <nav class="flex items-center gap-6 text-sm">
+      {
+        nav.map((item) => (
+          <a
+            href={item.href}
+            class="text-muted-foreground transition-colors hover:text-foreground"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <LocaleSwitcher
+        locale={locale}
+        switcherPath={switcherPath}
+        availableLocales={availableLocales}
+      />
+    </nav>
+  </div>
+</header>

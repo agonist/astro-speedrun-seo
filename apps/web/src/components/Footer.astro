@@ -1,0 +1,27 @@
+---
+import { defaultLocale, useTranslations, type Locale } from "../i18n";
+import { SITE } from "../site.config";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+// oxlint-disable-next-line react-hooks/rules-of-hooks -- Astro component, not React
+const t = useTranslations(locale);
+const year = new Date().getFullYear();
+const rssHref = locale === defaultLocale ? "/rss.xml" : `/${locale}/rss.xml`;
+---
+
+<footer class="mt-24 border-t border-border">
+  <div
+    class="mx-auto flex w-full max-w-5xl flex-col gap-2 px-6 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between"
+  >
+    <p>© {year} {SITE.name}. {t("footer.rights")}</p>
+    <div class="flex gap-4">
+      <a href="/llms.txt" class="hover:text-foreground">llms.txt</a>
+      <a href="/sitemap-index.xml" class="hover:text-foreground">Sitemap</a>
+      <a href={rssHref} class="hover:text-foreground">RSS</a>
+    </div>
+  </div>
+</footer>

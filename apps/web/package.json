@@ -24,10 +24,12 @@
     "astro": "^6",
     "lucide-react": "^1.23.0",
     "react": "^19.2.6",
-    "react-dom": "^19.2.6"
+    "react-dom": "^19.2.6",
+    "schema-dts": "^2.0.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9",
+    "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4",
     "@types/node": "^24",
     "oxlint": "^1.73.0",

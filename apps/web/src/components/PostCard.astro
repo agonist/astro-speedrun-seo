@@ -1,0 +1,36 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { localePath, useTranslations, type Locale } from "../i18n";
+import { parseId } from "../lib/content";
+import { readingTime } from "../lib/reading-time";
+
+interface Props {
+  locale: Locale;
+  post: CollectionEntry<"blog">;
+}
+
+const { locale, post } = Astro.props;
+// oxlint-disable-next-line react-hooks/rules-of-hooks -- Astro component, not React
+const t = useTranslations(locale);
+const { slug } = parseId(post.id);
+const minutes = readingTime(post.body ?? "");
+const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: "long" });
+---
+
+<article
+  class="group relative flex flex-col gap-2 rounded-lg border border-border p-6 transition-colors hover:bg-muted/50"
+>
+  <div class="flex items-center gap-3 text-xs text-muted-foreground">
+    <time datetime={post.data.pubDate.toISOString()}>
+      {dateFormat.format(post.data.pubDate)}
+    </time>
+    <span>·</span>
+    <span>{minutes} {t("blog.readingTime")}</span>
+  </div>
+  <h3 class="text-lg font-semibold tracking-tight">
+    <a href={localePath(locale, `blog/${slug}`)} class="after:absolute after:inset-0">
+      {post.data.title}
+    </a>
+  </h3>
+  <p class="text-sm text-muted-foreground">{post.data.description}</p>
+</article>
