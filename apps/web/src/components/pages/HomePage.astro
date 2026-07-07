@@ -1,0 +1,89 @@
+---
+import { buttonVariants } from "@workspace/ui/components/button";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getAlternates, localePath, locales, useTranslations, type Locale } from "../../i18n";
+import { getPosts } from "../../lib/content";
+import { SITE } from "../../site.config";
+import PostCard from "../PostCard.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const posts = (await getPosts(locale)).slice(0, 3);
+
+const features = [
+  { title: t("home.features.i18n.title"), description: t("home.features.i18n.description") },
+  { title: t("home.features.og.title"), description: t("home.features.og.description") },
+  { title: t("home.features.files.title"), description: t("home.features.files.description") },
+];
+---
+
+<BaseLayout
+  locale={locale}
+  title={SITE.name}
+  description={t("site.description")}
+  switcherPath=""
+  alternates={getAlternates("", locales, SITE.url)}
+>
+  <section class="flex flex-col items-center gap-6 py-24 text-center">
+    <span
+      class="rounded-full border border-border px-3 py-1 text-xs font-medium text-muted-foreground"
+    >
+      {t("home.hero.badge")}
+    </span>
+    <h1 class="max-w-3xl text-balance text-5xl font-bold tracking-tight">
+      {t("home.hero.title")}
+    </h1>
+    <p class="max-w-2xl text-pretty text-lg text-muted-foreground">
+      {t("home.hero.subtitle")}
+    </p>
+    <div class="flex gap-3">
+      <a href={localePath(locale, "blog")} class={buttonVariants()}>{t("home.hero.cta")}</a>
+      <a href={localePath(locale, "glossary")} class={buttonVariants({ variant: "outline" })}>
+        {t("home.hero.secondary")}
+      </a>
+    </div>
+  </section>
+
+  <section class="py-12">
+    <h2 class="mb-8 text-2xl font-semibold tracking-tight">{t("home.features.title")}</h2>
+    <div class="grid gap-4 sm:grid-cols-3">
+      {
+        features.map((feature) => (
+          <div class="rounded-lg border border-border p-6">
+            <h3 class="mb-2 font-semibold">{feature.title}</h3>
+            <p class="text-sm text-muted-foreground">{feature.description}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="py-12">
+    <div class="mb-8 flex items-center justify-between">
+      <h2 class="text-2xl font-semibold tracking-tight">{t("home.blog.title")}</h2>
+      <a
+        href={localePath(locale, "blog")}
+        class="text-sm text-muted-foreground hover:text-foreground"
+      >
+        {t("home.blog.viewAll")} →
+      </a>
+    </div>
+    <div class="grid gap-4 sm:grid-cols-3">
+      {posts.map((post) => <PostCard locale={locale} post={post} />)}
+    </div>
+  </section>
+
+  <section class="my-12 rounded-xl border border-border bg-muted/30 px-8 py-16 text-center">
+    <h2 class="text-3xl font-semibold tracking-tight">{t("home.cta.title")}</h2>
+    <p class="mx-auto mt-3 max-w-xl text-muted-foreground">{t("home.cta.subtitle")}</p>
+    <div class="mt-6">
+      <a href={localePath(locale, "about")} class={buttonVariants({ size: "lg" })}>
+        {t("home.cta.button")}
+      </a>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getAlternates, locales, useTranslations, type Locale } from "../../i18n";
+import { SITE } from "../../site.config";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<BaseLayout
+  locale={locale}
+  title={t("about.title")}
+  description={t("about.description")}
+  switcherPath="about"
+  alternates={getAlternates("about", locales, SITE.url)}
+>
+  <article class="mx-auto max-w-2xl space-y-6 py-16">
+    <h1 class="text-4xl font-bold tracking-tight">{t("about.title")}</h1>
+    <p class="leading-7 text-muted-foreground">{t("about.p1")}</p>
+    <p class="leading-7 text-muted-foreground">{t("about.p2")}</p>
+    <p class="leading-7 text-muted-foreground">{t("about.p3")}</p>
+  </article>
+</BaseLayout>
