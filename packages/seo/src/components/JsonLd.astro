@@ -1,6 +1,8 @@
 ---
+import type { Thing, WithContext } from "schema-dts";
+
 interface Props {
-  data: object;
+  data: Thing | WithContext<Thing>;
 }
 
 const { data } = Astro.props;

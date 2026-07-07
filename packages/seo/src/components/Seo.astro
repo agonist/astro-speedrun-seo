@@ -6,6 +6,7 @@ interface Props {
   description: string;
   siteName: string;
   canonical: string;
+  /** Absolute URL. Assumed 1200×630 (og:image:width/height are emitted with those values). */
   image?: string;
   type?: "website" | "article";
   locale?: string;
@@ -37,7 +38,7 @@ const fullTitle = title === siteName ? title : `${title} · ${siteName}`;
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
-{noindex && <meta name="robots" content="noindex, nofollow" />}
+{noindex && <meta name="robots" content="noindex" />}
 
 {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
 
