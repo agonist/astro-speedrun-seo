@@ -1,0 +1,119 @@
+---
+import { getEntry, render, type CollectionEntry } from "astro:content";
+import { article, breadcrumbList } from "@workspace/seo/lib/json-ld";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getAlternates, localePath, useTranslations, type Locale } from "../../i18n";
+import { parseId } from "../../lib/content";
+import { readingTime } from "../../lib/reading-time";
+import { SITE } from "../../site.config";
+
+interface Props {
+  locale: Locale;
+  post: CollectionEntry<"blog">;
+  availableLocales: Locale[];
+}
+
+const { locale, post, availableLocales } = Astro.props;
+const t = useTranslations(locale);
+const { locale: contentLocale, slug } = parseId(post.id);
+// Fallback pages (fr URL serving en content) canonicalize to the original.
+const isFallback = contentLocale !== locale;
+const author = await getEntry(post.data.author);
+const { Content } = await render(post);
+const minutes = readingTime(post.body ?? "");
+const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: "long" });
+
+const path = `blog/${slug}`;
+const url = new URL(localePath(locale, path), SITE.url).href;
+const canonical = isFallback
+  ? new URL(localePath(contentLocale, path), SITE.url).href
+  : undefined;
+const image = new URL(`/og/blog/${post.id}.png`, SITE.url).href;
+
+const jsonLd = [
+  article({
+    headline: post.data.title,
+    description: post.data.description,
+    url,
+    datePublished: post.data.pubDate.toISOString(),
+    dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString(),
+    authorName: author?.data.name ?? SITE.name,
+    authorUrl: author
+      ? new URL(localePath(locale, `authors/${author.id}`), SITE.url).href
+      : undefined,
+    image,
+  }),
+  breadcrumbList([
+    { name: t("nav.home"), url: new URL(localePath(locale), SITE.url).href },
+    { name: t("blog.title"), url: new URL(localePath(locale, "blog"), SITE.url).href },
+    { name: post.data.title, url },
+  ]),
+];
+---
+
+<BaseLayout
+  locale={locale}
+  title={post.data.title}
+  description={post.data.description}
+  switcherPath={path}
+  availableLocales={availableLocales}
+  alternates={getAlternates(path, availableLocales, SITE.url)}
+  image={image}
+  type="article"
+  canonical={canonical}
+  publishedTime={post.data.pubDate.toISOString()}
+  modifiedTime={post.data.updatedDate?.toISOString()}
+  jsonLd={jsonLd}
+>
+  <article class="mx-auto max-w-2xl py-16">
+    <header class="mb-10">
+      <div class="flex flex-wrap gap-2">
+        {
+          post.data.tags.map((tag) => (
+            <a
+              href={localePath(locale, `blog/tags/${tag}`)}
+              class="rounded-full border border-border px-3 py-0.5 text-xs text-muted-foreground hover:text-foreground"
+            >
+              #{tag}
+            </a>
+          ))
+        }
+      </div>
+      <h1 class="mt-4 text-balance text-4xl font-bold tracking-tight">{post.data.title}</h1>
+      <div class="mt-4 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+        {
+          author && (
+            <span>
+              {t("blog.by")}{" "}
+              <a
+                href={localePath(locale, `authors/${author.id}`)}
+                class="font-medium text-foreground hover:underline"
+              >
+                {author.data.name}
+              </a>
+            </span>
+          )
+        }
+        {author && <span>·</span>}
+        <time datetime={post.data.pubDate.toISOString()}>
+          {dateFormat.format(post.data.pubDate)}
+        </time>
+        <span>·</span>
+        <span>{minutes} {t("blog.readingTime")}</span>
+      </div>
+      {
+        post.data.updatedDate && (
+          <p class="mt-2 text-xs text-muted-foreground">
+            {t("blog.updated")}{" "}
+            <time datetime={post.data.updatedDate.toISOString()}>
+              {dateFormat.format(post.data.updatedDate)}
+            </time>
+          </p>
+        )
+      }
+    </header>
+    <div class="prose prose-neutral dark:prose-invert max-w-none">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

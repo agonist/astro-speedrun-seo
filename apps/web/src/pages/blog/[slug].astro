@@ -1,0 +1,23 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import BlogPostPage from "../../components/pages/BlogPostPage.astro";
+import { getPostLocales, getPosts, parseId } from "../../lib/content";
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts("en");
+  return Promise.all(
+    posts.map(async (post) => {
+      const slug = parseId(post.id).slug;
+      return {
+        params: { slug },
+        props: { post, availableLocales: await getPostLocales(slug) },
+      };
+    }),
+  );
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { post, availableLocales } = Astro.props;
+---
+
+<BlogPostPage locale="en" post={post} availableLocales={availableLocales} />
