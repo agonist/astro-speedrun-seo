@@ -1,0 +1,32 @@
+{
+  "name": "@workspace/seo",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "lint": "oxlint -c ../../.oxlintrc.json .",
+    "format": "prettier --write \"**/*.{ts,astro}\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "exports": {
+    "./components/*": "./src/components/*.astro",
+    "./lib/*": "./src/lib/*.ts",
+    "./og/*": "./src/og/*.ts"
+  },
+  "peerDependencies": {
+    "astro": "^6"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.19",
+    "@fontsource/inter": "^5.2.8",
+    "@resvg/resvg-js": "^2.6.2",
+    "satori": "^0.26.0",
+    "schema-dts": "^2.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.12.4",
+    "astro": "^6.4.6",
+    "oxlint": "^1.73.0",
+    "typescript": "~6.0.3"
+  }
+}
