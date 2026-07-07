@@ -44,7 +44,7 @@ export const fr: Record<keyof typeof en, string> = {
   "blog.readingTime": "min de lecture",
   "blog.updated": "Mis à jour le",
   "blog.by": "Par",
-  "blog.newer": "Articles récents",
+  "blog.newer": "Articles plus récents",
   "blog.older": "Articles plus anciens",
   "blog.taggedWith": "Articles tagués",
 
