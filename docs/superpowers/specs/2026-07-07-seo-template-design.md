@@ -51,14 +51,14 @@ Exports mirror `@workspace/ui` style: `./components/*`, `./lib/*`, `./og/*`.
 ## 3. i18n
 
 - Astro built-in i18n: `defaultLocale: 'en'`, `locales: ['en', 'fr']`, `prefixDefaultLocale: false`.
-- Pages use the `[...lang]` rest-parameter pattern (`getStaticPaths` yields `undefined` for `en` and `'fr'`) so each route exists once in code.
+- Page logic lives once in shared page components (`src/components/pages/*.astro`); route files (`src/pages/...` for `en`, `src/pages/fr/...` for `fr`) are thin ~10-line delegates. (Astro rest params can't sit mid-route, so a single `[...lang]` tree isn't possible for nested routes.)
 - `apps/web/src/i18n/`: typed dictionaries (`en.ts`, `fr.ts`, keys checked against a shared type), `useTranslations(locale)` helper, `getLocalePath()`/`getAlternates()` URL helpers.
 - Content fallback: if a `fr` entry is missing, the route renders the `en` entry; hreflang alternates are emitted only when a real translation exists.
 - Header includes a locale switcher that links to the current page's alternate.
 
 ## 4. Content model (`apps/web`)
 
-- **Blog** — MDX content collection, per-locale folders (`src/content/blog/en/`, `src/content/blog/fr/`). Frontmatter: title, description, pubDate, updatedDate, tags, author (reference), draft. Computed reading time. Routes: `/blog` (paginated index), `/blog/[slug]`, tag filter pages. `Article` JSON-LD + article OG image.
+- **Blog** — MDX content collection, per-locale folders (`src/content/blog/en/`, `src/content/blog/fr/`). Frontmatter: title, description, pubDate, updatedDate, tags, author (reference), draft. Computed reading time. Routes: `/blog` (index, page 2+ at `/blog/page/N` to avoid colliding with post slugs), `/blog/[slug]`, tag filter pages. `Article` JSON-LD + article OG image.
 - **Authors** — data collection (`src/content/authors/`): name, bio, avatar, socials. Route: `/authors/[slug]` with `Person` JSON-LD, listing the author's posts.
 - **Glossary (pSEO example)** — typed local dataset (`src/data/glossary.ts`) exposed as a content collection. Routes: `/glossary` index + `/glossary/[slug]` term pages with breadcrumbs, related-terms internal linking, per-term OG image. This is the canonical copy-paste pattern for real programmatic sections.
 - **Static pages** — landing (hero, features, blog preview, CTA — placeholder brand built from `@workspace/ui` components), about, 404. Shared `BaseLayout` wires `<Seo />`, JSON-LD, header (locale switcher), footer.
