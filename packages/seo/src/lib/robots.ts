@@ -18,6 +18,10 @@ export interface RobotsOptions {
   aiCrawlers?: readonly string[];
 }
 
+/**
+ * Per RFC 9309 a crawler obeys only its most-specific matching group, so the
+ * `disallow` paths under `User-agent: *` do NOT apply to the AI-crawler groups.
+ */
 export function buildRobotsTxt(options: RobotsOptions): string {
   const { sitemapUrl, disallow = [], aiCrawlers = AI_CRAWLERS } = options;
 
