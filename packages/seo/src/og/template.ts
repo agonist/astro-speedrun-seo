@@ -92,10 +92,6 @@ export function articleCard({ kicker, title, meta, siteName }: ArticleCardProps)
       ),
       el("div", { fontSize: "30px", color: "#a1a1aa" }, meta),
     ]),
-    el(
-      "div",
-      { display: "flex", justifyContent: "space-between", fontSize: "28px", color: "#71717a" },
-      [el("div", { fontWeight: 700, color: "#fafafa" }, siteName), el("div", {}, "")],
-    ),
+    el("div", { fontSize: "28px", fontWeight: 700, color: "#fafafa" }, siteName),
   ]);
 }
