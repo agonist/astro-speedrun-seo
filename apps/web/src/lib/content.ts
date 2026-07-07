@@ -30,7 +30,7 @@ export async function getPosts(locale: Locale): Promise<CollectionEntry<"blog">[
       }
     }
   }
-  return [...bySlug.values()].sort(
+  return Array.from(bySlug.values()).toSorted(
     (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
   );
 }
@@ -67,7 +67,9 @@ export async function getGlossaryEntries(
       if (entry.data.locale === locale) bySlug.set(entry.data.slug, entry);
     }
   }
-  return [...bySlug.values()].sort((a, b) => a.data.term.localeCompare(b.data.term));
+  return Array.from(bySlug.values()).toSorted((a, b) =>
+    a.data.term.localeCompare(b.data.term),
+  );
 }
 
 /** Locales in which a real glossary translation exists. */
