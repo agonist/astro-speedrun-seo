@@ -11,5 +11,15 @@
     "react/exhaustive-deps": "warn",
     "react/react-in-jsx-scope": "off"
   },
+  "overrides": [
+    {
+      "files": ["**/*.astro"],
+      "rules": {
+        "react/rules-of-hooks": "off",
+        "react/exhaustive-deps": "off",
+        "import/no-unassigned-import": "off"
+      }
+    }
+  ],
   "ignorePatterns": ["**/dist/**", "**/.astro/**"]
 }
