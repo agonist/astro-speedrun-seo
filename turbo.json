@@ -10,6 +10,7 @@
     "lint": { "dependsOn": ["^lint"], "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/.oxlintrc.json"] },
     "format": { "dependsOn": ["^format"] },
     "typecheck": { "dependsOn": ["^typecheck"] },
+    "content:check": { "inputs": ["src/content/blog/**", "blocks/**"] },
     "dev": { "cache": false, "persistent": true }
   }
 }

@@ -1,6 +1,7 @@
 import type {
   Article,
   BreadcrumbList,
+  FAQPage,
   Organization,
   Person,
   WebSite,
@@ -99,6 +100,22 @@ export function breadcrumbList(
       position: index + 1,
       name: item.name,
       item: item.url,
+    })),
+  }
+}
+
+export function faqPage(
+  items: Array<{ question: string; answerHtml: string }>
+): WithContext<FAQPage> {
+  return {
+    "@context": CONTEXT,
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      // Google permits a limited HTML subset in Answer.text; we pass our own
+      // rendered markdown (repo-authored content, same pipeline as the page).
+      acceptedAnswer: { "@type": "Answer", text: item.answerHtml },
     })),
   }
 }

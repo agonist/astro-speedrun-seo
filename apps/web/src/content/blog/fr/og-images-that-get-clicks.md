@@ -20,3 +20,7 @@ Ce template traite les cartes OG comme n'importe quel composant : props typées,
 ## Une règle simple
 
 Concevez pour la vignette de 300 pixels, pas pour le canevas de 1200. Si le titre n'est pas lisible dans un fil, la carte a échoué.
+
+:::callout{type="warning" title="Attention aux polices"}
+Satori ne supporte ni `woff2` ni les polices variables — livrez des fichiers `woff` à graisse fixe, comme les fichiers Inter que ce template charge depuis `@fontsource/inter`.
+:::

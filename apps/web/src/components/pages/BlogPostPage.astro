@@ -1,6 +1,8 @@
 ---
-import { getEntry, render, type CollectionEntry } from "astro:content"
-import { article, breadcrumbList } from "@workspace/seo/lib/json-ld"
+import { getEntry, type CollectionEntry } from "astro:content"
+import type { Thing, WithContext } from "schema-dts"
+import { ContentBlocks } from "@contentbit/astro/components"
+import { article, breadcrumbList, faqPage } from "@workspace/seo/lib/json-ld"
 import BaseLayout from "../../layouts/BaseLayout.astro"
 import {
   getAlternates,
@@ -9,6 +11,12 @@ import {
   type Locale,
 } from "../../i18n"
 import { parseId } from "../../lib/content"
+import {
+  blockComponents,
+  extractFaq,
+  parsePost,
+  renderMarkdown,
+} from "../../lib/contentbit"
 import { readingTime } from "../../lib/reading-time"
 import { SITE } from "../../site.config"
 
@@ -24,7 +32,8 @@ const { locale: contentLocale, slug } = parseId(post.id)
 // Fallback pages (fr URL serving en content) canonicalize to the original.
 const isFallback = contentLocale !== locale
 const author = await getEntry(post.data.author)
-const { Content } = await render(post)
+const document = parsePost(post.id, post.body ?? "")
+const faq = extractFaq(document)
 const minutes = readingTime(post.body ?? "")
 const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: "long" })
 
@@ -35,7 +44,7 @@ const canonical = isFallback
   : undefined
 const image = new URL(`/og/blog/${post.id}.png`, SITE.url).href
 
-const jsonLd = [
+const jsonLd: Array<WithContext<Thing>> = [
   article({
     headline: post.data.title,
     description: post.data.description,
@@ -57,6 +66,19 @@ const jsonLd = [
     { name: post.data.title, url },
   ]),
 ]
+
+if (faq.length > 0) {
+  jsonLd.push(
+    faqPage(
+      await Promise.all(
+        faq.map(async (item) => ({
+          question: item.question,
+          answerHtml: await renderMarkdown(item.answerMarkdown),
+        }))
+      )
+    )
+  )
+}
 ---
 
 <BaseLayout
@@ -125,7 +147,12 @@ const jsonLd = [
       }
     </header>
     <div class="prose prose-neutral dark:prose-invert max-w-none">
-      <Content />
+      <ContentBlocks
+        document={document}
+        components={blockComponents}
+        renderMarkdown={renderMarkdown}
+        onInvalid="strict"
+      />
     </div>
   </article>
 </BaseLayout>

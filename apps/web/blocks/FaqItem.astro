@@ -1,0 +1,29 @@
+---
+import type { AstroBlockContext } from "@contentbit/astro"
+import type { MarkdownBodyData, ValidatedBlockNode } from "@contentbit/core"
+
+interface Props {
+  node: ValidatedBlockNode<MarkdownBodyData>
+  ctx: AstroBlockContext
+  question: string
+}
+
+const { node, ctx, question } = Astro.props
+const html = await ctx.renderMarkdown(node.data.markdown)
+---
+
+<details class="group px-5 py-4">
+  <summary
+    class="cursor-pointer list-none text-sm font-medium text-foreground [&::-webkit-details-marker]:hidden"
+  >
+    <span
+      aria-hidden="true"
+      class="mr-2 inline-block text-muted-foreground transition-transform group-open:rotate-90"
+      >›</span
+    >{question}
+  </summary>
+  <div
+    class="mt-2 pl-5 text-sm leading-relaxed text-muted-foreground [&_a]:underline"
+    set:html={html}
+  />
+</details>

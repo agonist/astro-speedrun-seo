@@ -6,6 +6,7 @@
     "build": "turbo build",
     "dev": "turbo dev",
     "lint": "turbo lint",
+    "content:check": "turbo content:check",
     "format": "turbo format",
     "typecheck": "turbo typecheck"
   },

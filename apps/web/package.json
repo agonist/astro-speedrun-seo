@@ -10,18 +10,22 @@
     "astro": "astro",
     "lint": "oxlint -c ../../.oxlintrc.json .",
     "format": "prettier --write \"**/*.{ts,tsx,astro}\"",
-    "typecheck": "astro check"
+    "typecheck": "astro check",
+    "content:check": "contentbit validate \"src/content/blog/**/[^_]*.md\" --registry ./blocks/registry.ts --no-generic-blocks"
   },
   "dependencies": {
-    "@astrojs/mdx": "^7",
+    "@astrojs/markdown-satteri": "^0.3.3",
     "@astrojs/react": "^6",
     "@astrojs/sitemap": "^3.7.3",
+    "@contentbit/astro": "^0.6.1",
+    "@contentbit/core": "^0.6.1",
     "@workspace/seo": "workspace:*",
     "@workspace/ui": "workspace:*",
     "astro": "^7",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
-    "schema-dts": "^2.0.0"
+    "schema-dts": "^2.0.0",
+    "zod": "^4"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
@@ -30,6 +34,7 @@
     "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "contentbit": "^0.6.1",
     "oxlint": "^1.73.0",
     "tailwindcss": "^4.3.0",
     "typescript": "~6"

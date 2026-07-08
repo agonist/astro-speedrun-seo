@@ -1,0 +1,34 @@
+---
+import type { AstroBlockContext } from "@contentbit/astro"
+import type { ListItemsData, ValidatedBlockNode } from "@contentbit/core"
+
+interface Props {
+  node: ValidatedBlockNode<ListItemsData>
+  ctx: AstroBlockContext
+  title?: string
+}
+
+const { node, title } = Astro.props
+---
+
+<section class="not-prose my-8 rounded-lg border border-border bg-muted/40 p-5">
+  {
+    title && (
+      <p class="mb-3 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+        {title}
+      </p>
+    )
+  }
+  <ul class="space-y-2">
+    {
+      node.data.items.map((item) => (
+        <li class="flex gap-2 text-sm leading-relaxed text-foreground">
+          <span aria-hidden="true" class="text-muted-foreground">
+            →
+          </span>
+          {item.text}
+        </li>
+      ))
+    }
+  </ul>
+</section>
