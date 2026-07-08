@@ -45,7 +45,7 @@ One Astro component per block in `apps/web/blocks/` (`Callout.astro`, `Quote.ast
 - `registry` — the shared block registry (re-export from `blocks/registry.ts`).
 - `parsePost(body: string)` — `validateDocument(parseDocument(body), registry)`, returns the validated document.
 - `blockComponents` — the `components` map for `<ContentBlocks />`.
-- `extractFaq(document)` — walks the validated document and returns `{ question, answerMarkdown }[]` from the first `faq` block (empty array if none).
+- `extractFaq(document)` — walks the validated document and returns `{ question, answerMarkdown }[]` from all `faq` blocks in document order (empty array if none).
 
 `BlogPostPage.astro` replaces `const { Content } = await render(post)` with the contentbit flow and renders `<ContentBlocks document={...} components={blockComponents} renderMarkdown={...} onInvalid="strict" />` inside the existing `prose` div. `onInvalid="strict"` makes invalid blocks a build failure (static output means this is a real gate, matching the glossary dangling-slug guard philosophy).
 
