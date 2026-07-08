@@ -31,6 +31,10 @@ export const blockComponents = {
  * Parse and validate a post body. Throws at build time with line-precise
  * diagnostics on invalid blocks — same philosophy as the glossary
  * dangling-slug guard.
+ *
+ * Diagnostic line numbers are relative to the post body (frontmatter is
+ * stripped from `entry.body`); the `content:check` CLI reports file-absolute
+ * lines.
  */
 export function parsePost(id: string, body: string): ValidatedDocumentNode {
   const result = validateDocument(parseDocument(body), registry)
@@ -75,7 +79,11 @@ function isBlockOf<T>(
   return isValidatedBlock(node) && node.definition === def
 }
 
-/** Question/answer pairs from all faq blocks in document order ([] if none). */
+/**
+ * Question/answer pairs from all faq blocks in document order ([] if none).
+ * Walks top-level children only — nested faq blocks inside container blocks
+ * would not feed JSON-LD.
+ */
 export function extractFaq(document: ValidatedDocumentNode): FaqEntry[] {
   const entries: FaqEntry[] = []
   for (const node of document.children) {
