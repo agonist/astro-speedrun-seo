@@ -13,7 +13,7 @@ Internal links are how crawlers discover pages and how authority flows between t
 Store relationships in the dataset — "related terms", "same category", "next step" — and let the template render them as links. This template's glossary does exactly that with a `related` array on each term.
 
 :::callout{type="tip" title="See it in the code"}
-Open `apps/web/src/data/glossary.ts` — the `related` array is validated at build time, so a typo in a slug fails the build instead of silently dropping links.
+The `related` array lives in `apps/web/src/data/glossary.ts`; the loader in `src/content.config.ts` validates it at build time, so a typo in a slug fails the build instead of silently dropping links.
 :::
 
 ## Hubs and spokes

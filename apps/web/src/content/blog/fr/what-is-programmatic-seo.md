@@ -33,5 +33,5 @@ La plomberie ingrate : datasets typés, routes localisées, hreflang, URLs canon
 ::faq-item{question="Le SEO programmatique est-il contraire aux consignes de Google ?"}
 Non. Le contenu à grande échelle ne pose problème que s'il est mince ou sans originalité. Un dataset utile rendu en pages réellement informatives est exactement ce que les moteurs veulent indexer.
 ::faq-item{question="Combien de pages faut-il pour que ça fonctionne ?"}
-Il n'y a pas de seuil. Dix pages profondes valent mieux que dix mille pages minces — le volume amplifie une qualité déjà présente, il ne la remplace jamais.
+Il n'y a pas de seuil. Dix pages riches valent mieux que dix mille pages minces — le volume amplifie une qualité déjà présente, il ne la remplace jamais.
 :::

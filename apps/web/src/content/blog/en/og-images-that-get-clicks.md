@@ -13,7 +13,7 @@ When a link unfurls in a feed or a chat, the image does most of the work. A gene
 
 Per-page images used to mean a headless browser farm or a paid API. Satori changed that: it renders JSX-shaped templates straight to SVG, and resvg turns SVG into PNG — fast enough to run for every page on every build.
 
-:::quote{author="Jane Doe" role="SEO Lead"}
+:::quote{author="Maya Chen" role="Growth Engineer"}
 The image does the clicking for you. If your card is a generic banner, you paid for the impression and gave away the click.
 :::
 
