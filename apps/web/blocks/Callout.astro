@@ -1,0 +1,33 @@
+---
+import type { AstroBlockContext } from "@contentbit/astro"
+import type { MarkdownBodyData, ValidatedBlockNode } from "@contentbit/core"
+
+interface Props {
+  node: ValidatedBlockNode<MarkdownBodyData>
+  ctx: AstroBlockContext
+  type: "tip" | "note" | "warning"
+  title?: string
+}
+
+const { node, ctx, type, title } = Astro.props
+const html = await ctx.renderMarkdown(node.data.markdown)
+
+const accents = {
+  tip: "border-l-emerald-500",
+  note: "border-l-sky-500",
+  warning: "border-l-amber-500",
+}
+---
+
+<aside
+  class:list={[
+    "not-prose my-8 rounded-r-lg border border-l-4 border-border bg-muted/40 px-5 py-4",
+    accents[type],
+  ]}
+>
+  {title && <p class="mb-1 text-sm font-semibold text-foreground">{title}</p>}
+  <div
+    class="text-sm leading-relaxed text-muted-foreground [&_a]:underline [&_code]:text-foreground"
+    set:html={html}
+  />
+</aside>

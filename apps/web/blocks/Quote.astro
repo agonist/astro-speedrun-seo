@@ -1,0 +1,29 @@
+---
+import type { AstroBlockContext } from "@contentbit/astro"
+import type { MarkdownBodyData, ValidatedBlockNode } from "@contentbit/core"
+
+interface Props {
+  node: ValidatedBlockNode<MarkdownBodyData>
+  ctx: AstroBlockContext
+  author?: string
+  role?: string
+}
+
+const { node, ctx, author, role } = Astro.props
+const html = await ctx.renderMarkdown(node.data.markdown)
+---
+
+<figure class="not-prose my-8 border-l-2 border-foreground pl-5">
+  <blockquote
+    class="text-lg leading-relaxed text-foreground italic"
+    set:html={html}
+  />
+  {
+    author && (
+      <figcaption class="mt-2 text-sm text-muted-foreground">
+        — {author}
+        {role && <span>, {role}</span>}
+      </figcaption>
+    )
+  }
+</figure>
