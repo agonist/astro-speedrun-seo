@@ -94,4 +94,4 @@ export const registry = createBlockRegistry()
 
 // The contentbit CLI requires the registry module to default-export an
 // array of block definitions (it builds its own registry via `use()`).
-export default [callout, quote, keyTakeaways, faq, faqItem]
+export default registry.all()
