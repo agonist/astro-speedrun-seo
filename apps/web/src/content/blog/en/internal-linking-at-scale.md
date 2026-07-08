@@ -12,6 +12,10 @@ Internal links are how crawlers discover pages and how authority flows between t
 
 Store relationships in the dataset — "related terms", "same category", "next step" — and let the template render them as links. This template's glossary does exactly that with a `related` array on each term.
 
+:::callout{type="tip" title="See it in the code"}
+Open `apps/web/src/data/glossary.ts` — the `related` array is validated at build time, so a typo in a slug fails the build instead of silently dropping links.
+:::
+
 ## Hubs and spokes
 
 Index pages are hubs: they link to every entry in a section. Entry pages are spokes: they link back to the hub and sideways to related entries. That triangle is enough structure for a crawler to find everything in two hops.
