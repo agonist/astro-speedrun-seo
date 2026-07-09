@@ -4,6 +4,12 @@ description: "How to add posts, use the four contentbit blocks, survive validati
 pubDate: 2026-07-07
 tags: ["content", "blocks"]
 author: alex-martin
+slug: write-content-with-typed-blocks
+locale: en
+linksTo: [ship-a-pseo-section]
+keywords:
+  primary: typed markdown blocks
+  secondary: [contentbit blocks, validated markdown content]
 ---
 
 Posts are plain Markdown files — no MDX, no imports, readable in any editor. Rich elements are [contentbit](https://contentbit.dev/) directive blocks: typed, validated at build time, and rendered by the Astro components in `apps/web/blocks/`. This post uses every block it explains.

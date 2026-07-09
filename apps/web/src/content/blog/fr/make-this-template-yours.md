@@ -4,6 +4,16 @@ description: "Les trois fichiers à modifier en premier, ce que le template gén
 pubDate: 2026-07-08
 tags: ["getting-started", "onboarding"]
 author: jane-doe
+slug: make-this-template-yours
+locale: fr
+# ship-a-pseo-section has no French version (locale fallback serves the EN
+# original), so the link declares its target locale explicitly.
+linksTo:
+  - write-content-with-typed-blocks
+  - { slug: ship-a-pseo-section, locale: en }
+keywords:
+  primary: template astro seo
+  secondary: [déployer un blog astro, configuration du site]
 ---
 
 Ce blog sert de documentation au template : chaque article enseigne une fonctionnalité en l'utilisant. Celui-ci vous emmène du clone au déploiement. Le suivant couvre [la rédaction de contenu avec des blocs typés](/fr/blog/write-content-with-typed-blocks/), et le dernier montre [comment publier une section SEO programmatique](/fr/blog/ship-a-pseo-section/).

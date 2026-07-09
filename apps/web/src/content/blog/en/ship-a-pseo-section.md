@@ -4,6 +4,12 @@ description: "A worked example: how the glossary goes from a typed dataset to ro
 pubDate: 2026-07-06
 tags: ["programmatic-seo", "internal-linking"]
 author: jane-doe
+slug: ship-a-pseo-section
+locale: en
+linksTo: [make-this-template-yours]
+keywords:
+  primary: programmatic seo astro
+  secondary: [generate pages from data, pseo quality gates]
 ---
 
 The [glossary](/glossary/) is this template's programmatic SEO section: pages generated from a dataset instead of written one at a time. This post walks the whole path so you can replace it with your own data. (Reading this at a `/fr/blog/` URL? You're seeing locale fallback live — this post has no French translation, so the French route serves the English original with a canonical pointing home.)

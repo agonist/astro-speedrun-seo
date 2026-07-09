@@ -4,6 +4,14 @@ description: "Ajouter des articles, utiliser les quatre blocs contentbit, passer
 pubDate: 2026-07-07
 tags: ["content", "blocks"]
 author: alex-martin
+slug: write-content-with-typed-blocks
+locale: fr
+linksTo:
+  - make-this-template-yours
+  - { slug: ship-a-pseo-section, locale: en }
+keywords:
+  primary: blocs markdown typés
+  secondary: [blocs contentbit, contenu markdown validé]
 ---
 
 Les articles sont de simples fichiers Markdown — pas de MDX, pas d'imports, lisibles dans n'importe quel éditeur. Les éléments riches sont des blocs de directive [contentbit](https://contentbit.dev/) : typés, validés au build, et rendus par les composants Astro de `apps/web/blocks/`. Cet article utilise chaque bloc qu'il explique.

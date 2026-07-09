@@ -4,6 +4,12 @@ description: "The three files to touch first, what the template ships for free, 
 pubDate: 2026-07-08
 tags: ["getting-started", "onboarding"]
 author: jane-doe
+slug: make-this-template-yours
+locale: en
+linksTo: [write-content-with-typed-blocks, ship-a-pseo-section]
+keywords:
+  primary: astro seo starter template
+  secondary: [deploy an astro blog, site config in one file]
 ---
 
 This blog is the template's documentation: every post teaches a feature by using it. This one gets you from clone to deployed. The next covers [writing content with typed blocks](/blog/write-content-with-typed-blocks/), and the last one walks through [shipping a programmatic SEO section](/blog/ship-a-pseo-section/).

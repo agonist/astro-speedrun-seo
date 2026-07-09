@@ -11,10 +11,10 @@
     "lint": "oxlint -c ../../.oxlintrc.json .",
     "format": "prettier --write \"**/*.{ts,tsx,astro}\"",
     "typecheck": "astro check",
-    "content:check": "contentbit validate \"src/content/blog/**/[^_]*.md\" --registry ./blocks/registry.ts --no-generic-blocks",
-    "content:studio": "contentbit studio \"src/content/blog/**/[^_]*.md\" --registry ./blocks/registry.ts --no-generic-blocks",
-    "content:links": "contentbit links \"src/content/blog/**/[^_]*.md\"",
-    "content:doctor": "contentbit doctor \"src/content/blog/**/[^_]*.md\" --registry ./blocks/registry.ts --no-generic-blocks"
+    "content:check": "contentbit validate \"src/content/blog/**/[^_]*.md\" --registry ./blocks/registry.ts --no-generic-blocks --link-resolve same-locale-slug --default-locale en",
+    "content:studio": "contentbit studio \"src/content/blog/**/[^_]*.md\" --registry ./blocks/registry.ts --no-generic-blocks --link-resolve same-locale-slug --default-locale en",
+    "content:links": "contentbit links \"src/content/blog/**/[^_]*.md\" --link-resolve same-locale-slug --default-locale en",
+    "content:doctor": "contentbit doctor \"src/content/blog/**/[^_]*.md\" --registry ./blocks/registry.ts --no-generic-blocks --link-resolve same-locale-slug --default-locale en"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.3.3",
