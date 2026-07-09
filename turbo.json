@@ -11,6 +11,7 @@
     "format": { "dependsOn": ["^format"], "cache": false },
     "typecheck": { "dependsOn": ["^typecheck"] },
     "content:check": { "inputs": ["src/content/blog/**", "blocks/**"] },
+    "content:studio": { "cache": false, "persistent": true },
     "dev": { "cache": false, "persistent": true }
   }
 }

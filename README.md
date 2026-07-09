@@ -83,7 +83,8 @@ map it in `blockComponents` in `apps/web/src/lib/contentbit.ts` — the map must
 every registered block. The registry drives both rendering and the CLI gate:
 
 ```sh
-pnpm content:check   # validates all posts against the registry
+pnpm content:check    # validates all posts against the registry
+pnpm content:studio   # read-only dashboard: content health, block usage, previews
 ```
 
 ## Commands
@@ -96,3 +97,4 @@ pnpm content:check   # validates all posts against the registry
 | `pnpm format` | prettier |
 | `pnpm typecheck` | astro check + tsc |
 | `pnpm content:check` | validate contentbit blocks in blog posts |
+| `pnpm content:studio` | local content dashboard (health, blocks, links) |
