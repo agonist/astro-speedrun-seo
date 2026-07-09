@@ -8,6 +8,8 @@
     "lint": "turbo lint",
     "content:check": "turbo content:check",
     "content:studio": "turbo content:studio",
+    "content:links": "turbo content:links --ui stream",
+    "content:doctor": "turbo content:doctor --ui stream",
     "format": "turbo format",
     "typecheck": "turbo typecheck"
   },

@@ -4,6 +4,12 @@ description: "How to add posts, use the four contentbit blocks, survive validati
 pubDate: 2026-07-07
 tags: ["content", "blocks"]
 author: alex-martin
+slug: write-content-with-typed-blocks
+locale: en
+linksTo: [ship-a-pseo-section, define-your-own-block]
+keywords:
+  primary: typed markdown blocks
+  secondary: [contentbit blocks, validated markdown content]
 ---
 
 Posts are plain Markdown files — no MDX, no imports, readable in any editor. Rich elements are [contentbit](https://contentbit.dev/) directive blocks: typed, validated at build time, and rendered by the Astro components in `apps/web/blocks/`. This post uses every block it explains.
@@ -58,6 +64,8 @@ pnpm content:check
 ```
 
 Typo `type="danger"` into a callout and `content:check` fails with the file, line, and expected values — and so does `pnpm build`, because pages validate strictly while rendering. Invalid blocks fail the build, not the reader.
+
+The four blocks above are a starting set, not a ceiling — the registry has since grown a `stat` block, and [defining your own](/blog/define-your-own-block/) is a three-file change.
 
 ## Translations and fallback
 

@@ -14,6 +14,7 @@ import Faq from "../../blocks/Faq.astro"
 import FaqItem from "../../blocks/FaqItem.astro"
 import KeyTakeaways from "../../blocks/KeyTakeaways.astro"
 import Quote from "../../blocks/Quote.astro"
+import Stat from "../../blocks/Stat.astro"
 import { faqItem, registry } from "../../blocks/registry"
 
 export { registry }
@@ -23,6 +24,7 @@ export const blockComponents = {
   callout: Callout,
   quote: Quote,
   "key-takeaways": KeyTakeaways,
+  stat: Stat,
   faq: Faq,
   "faq-item": FaqItem,
 }

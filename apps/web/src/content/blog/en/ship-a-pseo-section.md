@@ -4,6 +4,12 @@ description: "A worked example: how the glossary goes from a typed dataset to ro
 pubDate: 2026-07-06
 tags: ["programmatic-seo", "internal-linking"]
 author: jane-doe
+slug: ship-a-pseo-section
+locale: en
+linksTo: [make-this-template-yours, grow-an-internal-link-graph]
+keywords:
+  primary: programmatic seo astro
+  secondary: [generate pages from data, pseo quality gates]
 ---
 
 The [glossary](/glossary/) is this template's programmatic SEO section: pages generated from a dataset instead of written one at a time. This post walks the whole path so you can replace it with your own data. (Reading this at a `/fr/blog/` URL? You're seeing locale fallback live — this post has no French translation, so the French route serves the English original with a canonical pointing home.)
@@ -41,7 +47,7 @@ Route files under `src/pages/glossary/` (and `src/pages/fr/`) are deliberately t
 
 ## Internal linking from data
 
-Every term page links back to the glossary index and sideways to its `related` terms; the index links to everything. Hub and spokes — a crawler reaches any page in two hops, and because links derive from the `related` arrays, an orphan page is a data bug the build catches, not an audit finding six months later.
+Every term page links back to the glossary index and sideways to its `related` terms; the index links to everything. Hub and spokes — a crawler reaches any page in two hops, and because links derive from the `related` arrays, an orphan page is a data bug the build catches, not an audit finding six months later. Blog posts get the same guarantee through frontmatter — that's [the link graph post](/blog/grow-an-internal-link-graph/).
 
 ## The plumbing you don't write
 

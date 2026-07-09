@@ -72,6 +72,25 @@ export const faqItem = defineBlock({
   },
 })
 
+export const stat = defineBlock({
+  name: "stat",
+  description: "One highlighted metric with a label and optional context.",
+  props: z.object({
+    value: z.string(),
+    label: z.string(),
+  }),
+  content: markdownBody({ required: false }),
+  authoring: {
+    useWhen: ["Calling out a single number the surrounding prose argues from"],
+    avoidWhen: [
+      "Several related numbers — use a table",
+      "The number is incidental to the argument",
+    ],
+    example:
+      ':::stat{value="5" label="typed blocks ship with this template"}\nCounted from `blocks/registry.ts` — the registry is the single source of truth.\n:::',
+  },
+})
+
 export const faq = defineBlock({
   name: "faq",
   description:
@@ -89,6 +108,7 @@ export const registry = createBlockRegistry()
   .add(callout)
   .add(quote)
   .add(keyTakeaways)
+  .add(stat)
   .add(faq)
   .add(faqItem)
 

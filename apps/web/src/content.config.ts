@@ -5,7 +5,14 @@ import { glossaryTerms } from "./data/glossary"
 import { locales } from "./i18n/locales"
 
 const blog = defineCollection({
-  loader: glob({ pattern: "**/[^_]*.md", base: "./src/content/blog" }),
+  // generateId pins entry ids to the file path ("<locale>/<slug>"). Without
+  // it the glob loader would use the frontmatter `slug` (the contentbit
+  // link-graph identity) as the id, colliding EN/FR translations.
+  loader: glob({
+    pattern: "**/[^_]*.md",
+    base: "./src/content/blog",
+    generateId: ({ entry }) => entry.replace(/\.md$/, ""),
+  }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
@@ -14,6 +21,28 @@ const blog = defineCollection({
     tags: z.array(z.string()).default([]),
     author: reference("authors"),
     draft: z.boolean().default(false),
+    // contentbit link-graph fields — read by `contentbit links` / `doctor`.
+    // `slug` must mirror the filename: Astro derives routes from the file id,
+    // and a diverging frontmatter slug would make the link index lie.
+    slug: z.string().optional(),
+    locale: z.enum(locales).optional(),
+    // A target is a slug, or `{ slug, locale }` for deliberate cross-locale
+    // links (e.g. FR posts linking to an EN-only post served via fallback).
+    linksTo: z
+      .array(
+        z.union([
+          z.string(),
+          z.object({ slug: z.string(), locale: z.enum(locales).optional() }),
+        ])
+      )
+      .default([]),
+    aliases: z.array(z.string()).default([]),
+    keywords: z
+      .object({
+        primary: z.string().optional(),
+        secondary: z.array(z.string()).default([]),
+      })
+      .optional(),
   }),
 })
 
