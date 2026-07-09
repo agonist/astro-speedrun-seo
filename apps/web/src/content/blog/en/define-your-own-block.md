@@ -20,6 +20,12 @@ The registry definition, the Astro component, and one line in the component map.
 
 That box didn't exist when the previous posts were written. Here's the whole path.
 
+:::key-takeaways{title="Key takeaways"}
+- A block is a schema plus a component plus one line in the component map
+- The `authoring` guidance teaches agents the block — it's docs that can't drift
+- Validation, studio, and the LLM guide all read the registry: register once, covered everywhere
+:::
+
 ## Define the schema
 
 A block is a `defineBlock` call: a name, a zod schema for its props, and a content model for its body.

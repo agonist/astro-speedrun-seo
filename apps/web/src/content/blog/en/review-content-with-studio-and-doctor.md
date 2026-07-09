@@ -15,6 +15,12 @@ keywords:
 
 `pnpm content:check` answers one question: is anything broken? Two more commands answer the harder one — is it any good? Studio is the room where you look at your content; doctor is the list of what to fix first.
 
+:::key-takeaways{title="Key takeaways"}
+- Studio is a local, read-only dashboard: previews, word counts, blocks, links
+- Doctor prints findings ranked worst-first and never edits your files
+- The SEO contract makes "done" checkable — and can plan pages before they exist
+:::
+
 ## Studio: the review surface
 
 ```sh
