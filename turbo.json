@@ -12,6 +12,10 @@
     "typecheck": { "dependsOn": ["^typecheck"] },
     "content:check": { "inputs": ["src/content/blog/**", "blocks/**"] },
     "content:studio": { "cache": false, "persistent": true },
+    "content:links": { "cache": false },
+    "content:doctor": {
+      "inputs": ["src/content/blog/**", "blocks/**", "contentbit.seo.config.ts"]
+    },
     "dev": { "cache": false, "persistent": true }
   }
 }

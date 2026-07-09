@@ -98,3 +98,5 @@ pnpm content:studio   # read-only dashboard: content health, block usage, previe
 | `pnpm typecheck` | astro check + tsc |
 | `pnpm content:check` | validate contentbit blocks in blog posts |
 | `pnpm content:studio` | local content dashboard (health, blocks, links) |
+| `pnpm content:links` | build/heal the internal-link index from post frontmatter |
+| `pnpm content:doctor` | ranked content repair plan (validation, links, thin sections, SEO contract) |

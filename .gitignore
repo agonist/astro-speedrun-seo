@@ -19,6 +19,9 @@ yarn-error.log*
 # turbo
 .turbo
 
+# contentbit derived link index (rebuild with `pnpm content:links`)
+.contentbit/
+
 # macOS-specific files
 .DS_Store
 
