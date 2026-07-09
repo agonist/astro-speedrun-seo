@@ -59,6 +59,8 @@ export async function renderOgImage(node: OgNode): Promise<Response> {
     fonts: await loadFonts(),
   })
   const png = new Resvg(svg).render().asPng()
+  // In static output only the body is written to disk; the headers matter
+  // only if the endpoint is ever served on demand (server/hybrid output).
   return new Response(new Uint8Array(png), {
     headers: {
       "Content-Type": "image/png",

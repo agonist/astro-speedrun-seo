@@ -23,7 +23,9 @@ const t = useTranslations(locale)
 const bio = author.data.bio[locale] ?? author.data.bio.en
 const path = `authors/${author.id}`
 const url = new URL(localePath(locale, path), SITE.url).href
-const socials = Object.entries(author.data.socials) as Array<[string, string]>
+const socials = Object.entries(author.data.socials).filter(
+  (social): social is [string, string] => typeof social[1] === "string"
+)
 
 const jsonLd = [
   person({

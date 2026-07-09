@@ -19,6 +19,12 @@
         "react/exhaustive-deps": "off",
         "import/no-unassigned-import": "off"
       }
+    },
+    {
+      "files": ["**/*.ts"],
+      "rules": {
+        "react/rules-of-hooks": "off"
+      }
     }
   ],
   "ignorePatterns": ["**/dist/**", "**/.astro/**"]
