@@ -1,5 +1,5 @@
 ---
-import { defaultLocale, useTranslations, type Locale } from "../i18n"
+import { rssPath, useTranslations, type Locale } from "../i18n"
 import { SITE } from "../site.config"
 
 interface Props {
@@ -9,7 +9,7 @@ interface Props {
 const { locale } = Astro.props
 const t = useTranslations(locale)
 const year = new Date().getFullYear()
-const rssHref = locale === defaultLocale ? "/rss.xml" : `/${locale}/rss.xml`
+const rssHref = rssPath(locale)
 ---
 
 <footer class="mt-24 border-t border-border">

@@ -63,6 +63,14 @@ let processor: ReturnType<typeof createSatteriMarkdownProcessor> | undefined
 export async function renderMarkdown(markdown: string): Promise<string> {
   processor ??= createSatteriMarkdownProcessor()
   const result = await (await processor).render(markdown)
+  // The processor tags relative-path images with an __ASTRO_IMAGE_ marker for
+  // Astro's vite pipeline to resolve — which never runs here. Fail loudly
+  // instead of shipping an <img> with no src.
+  if (result.code.includes("__ASTRO_IMAGE_")) {
+    throw new Error(
+      "Relative image paths are not supported in blog markdown. Put images in public/ and reference them absolutely, e.g. ![alt](/images/pic.png)."
+    )
+  }
   return result.code
 }
 

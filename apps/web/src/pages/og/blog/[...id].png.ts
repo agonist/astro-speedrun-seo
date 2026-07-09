@@ -1,13 +1,12 @@
-import { getCollection, getEntry } from "astro:content"
+import { getEntry } from "astro:content"
 import { createOgImageEndpoint } from "@workspace/seo/og/endpoint"
 import { articleCard, type ArticleCardProps } from "@workspace/seo/og/template"
+import { publishedPosts } from "../../../lib/content"
 import { SITE } from "../../../site.config"
 
 export const { getStaticPaths, GET } = createOgImageEndpoint<ArticleCardProps>({
   paths: async () => {
-    const posts = (await getCollection("blog")).filter(
-      (entry) => !entry.data.draft
-    )
+    const posts = await publishedPosts()
     return Promise.all(
       posts.map(async (post) => {
         const author = await getEntry(post.data.author)

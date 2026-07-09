@@ -7,11 +7,18 @@ import type { Alternate } from "@workspace/seo/lib/types"
 import type { Thing, WithContext } from "schema-dts"
 import Footer from "../components/Footer.astro"
 import Header from "../components/Header.astro"
-import { defaultLocale, locales, useTranslations, type Locale } from "../i18n"
+import { locales, rssPath, useTranslations, type Locale } from "../i18n"
+import { ogLocales } from "../i18n/locales"
 import { SITE } from "../site.config"
 
 export interface Props {
   locale: Locale
+  /**
+   * Language of the page's content when it differs from the route locale
+   * (locale-fallback pages serve default-locale content on a localized URL).
+   * Drives <html lang> and og:locale; defaults to `locale`.
+   */
+  contentLocale?: Locale
   title: string
   description: string
   /** Current path without locale prefix (e.g. "blog/my-post"), for the locale switcher. */
@@ -31,6 +38,7 @@ export interface Props {
 
 const {
   locale,
+  contentLocale = locale,
   title,
   description,
   switcherPath,
@@ -46,12 +54,17 @@ const {
 } = Astro.props
 
 const t = useTranslations(locale)
-const canonicalUrl = canonical ?? new URL(Astro.url.pathname, SITE.url).href
-const rssHref = locale === defaultLocale ? "/rss.xml" : `/${locale}/rss.xml`
+// Pages build in directory format, so the canonical always ends in a slash
+// (Astro.url.pathname omits it for paginate()-generated paths).
+const pathname = Astro.url.pathname.endsWith("/")
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`
+const canonicalUrl = canonical ?? new URL(pathname, SITE.url).href
+const rssHref = rssPath(locale)
 ---
 
 <!doctype html>
-<html lang={locale}>
+<html lang={contentLocale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -71,7 +84,7 @@ const rssHref = locale === defaultLocale ? "/rss.xml" : `/${locale}/rss.xml`
       canonical={canonicalUrl}
       image={image}
       type={type}
-      locale={locale}
+      locale={ogLocales[contentLocale]}
       alternates={alternates}
       noindex={noindex}
       twitterHandle={SITE.twitterHandle}

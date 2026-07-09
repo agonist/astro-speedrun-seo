@@ -48,7 +48,8 @@ const jsonLd: Array<WithContext<Thing>> = [
   article({
     headline: post.data.title,
     description: post.data.description,
-    url,
+    // Structured data belongs to the canonical URL, not the fallback route.
+    url: canonical ?? url,
     datePublished: post.data.pubDate.toISOString(),
     dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString(),
     authorName: author?.data.name ?? SITE.name,
@@ -83,6 +84,7 @@ if (faq.length > 0) {
 
 <BaseLayout
   locale={locale}
+  contentLocale={contentLocale}
   title={post.data.title}
   description={post.data.description}
   switcherPath={path}

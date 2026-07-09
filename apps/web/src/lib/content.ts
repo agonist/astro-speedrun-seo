@@ -37,10 +37,17 @@ export function firstBlogPage(
 /** Split a per-locale entry id like "en/my-post" into its parts. */
 export function parseId(id: string): { locale: Locale; slug: string } {
   const [locale, ...rest] = id.split("/")
+  // A post outside a known locale directory would silently mint bogus URLs.
+  if (!locales.includes(locale as Locale)) {
+    throw new Error(
+      `Blog entry "${id}" is not under a known locale directory (${locales.join(", ")})`
+    )
+  }
   return { locale: locale as Locale, slug: rest.join("/") }
 }
 
-async function publishedPosts(): Promise<CollectionEntry<"blog">[]> {
+/** All non-draft blog entries, every locale. */
+export async function publishedPosts(): Promise<CollectionEntry<"blog">[]> {
   return (await getCollection("blog")).filter((entry) => !entry.data.draft)
 }
 
@@ -70,6 +77,34 @@ export async function getPosts(
   )
 }
 
+/** paginate() omits trailing slashes (trailingSlash "ignore"); site URLs always carry them. */
+function withTrailingSlash(url: string | undefined): string | undefined {
+  if (!url) return url
+  return url.endsWith("/") ? url : `${url}/`
+}
+
+/**
+ * Fix paginate()'s links for pages 2+: page 1 lives at /blog/ (built by
+ * firstBlogPage), so links to the never-built /blog/page/1/ must be remapped,
+ * and all URLs normalized to the site's trailing-slash form.
+ */
+export function fixPageOneUrls(
+  locale: Locale,
+  page: Page<CollectionEntry<"blog">>
+): Page<CollectionEntry<"blog">> {
+  const base = localePath(locale, "blog")
+  return {
+    ...page,
+    url: {
+      current: withTrailingSlash(page.url.current) ?? page.url.current,
+      prev: page.currentPage === 2 ? base : withTrailingSlash(page.url.prev),
+      next: withTrailingSlash(page.url.next),
+      first: base,
+      last: withTrailingSlash(page.url.last),
+    },
+  }
+}
+
 /** Locales in which a real (non-fallback) translation of a post exists. */
 export async function getPostLocales(slug: string): Promise<Locale[]> {
   const all = await publishedPosts()
@@ -78,16 +113,10 @@ export async function getPostLocales(slug: string): Promise<Locale[]> {
   )
 }
 
-/** All tags used by a locale's posts (fallback included), with counts. */
-export async function getTags(locale: Locale): Promise<Map<string, number>> {
+/** All tags used by a locale's posts (fallback included). */
+export async function getTags(locale: Locale): Promise<Set<string>> {
   const posts = await getPosts(locale)
-  const tags = new Map<string, number>()
-  for (const post of posts) {
-    for (const tag of post.data.tags) {
-      tags.set(tag, (tags.get(tag) ?? 0) + 1)
-    }
-  }
-  return tags
+  return new Set(posts.flatMap((post) => post.data.tags))
 }
 
 /** Glossary entries for a locale, alphabetical, with default-locale fallback. */

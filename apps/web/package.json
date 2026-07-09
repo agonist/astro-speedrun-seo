@@ -11,7 +11,8 @@
     "lint": "oxlint -c ../../.oxlintrc.json .",
     "format": "prettier --write \"**/*.{ts,tsx,astro}\"",
     "typecheck": "astro check",
-    "content:check": "contentbit validate \"src/content/blog/**/[^_]*.md\" --registry ./blocks/registry.ts --no-generic-blocks"
+    "content:check": "contentbit validate \"src/content/blog/**/[^_]*.md\" --registry ./blocks/registry.ts --no-generic-blocks",
+    "content:studio": "contentbit studio \"src/content/blog/**/[^_]*.md\" --registry ./blocks/registry.ts --no-generic-blocks"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.3.3",

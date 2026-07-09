@@ -6,7 +6,7 @@ import { getPosts, getTags } from "../../../lib/content"
 export const getStaticPaths = (async () => {
   const tags = await getTags("en")
   const posts = await getPosts("en")
-  return [...tags.keys()].map((tag) => ({
+  return [...tags].map((tag) => ({
     params: { tag },
     props: { posts: posts.filter((post) => post.data.tags.includes(tag)) },
   }))

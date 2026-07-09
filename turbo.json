@@ -8,9 +8,10 @@
       "outputs": ["dist/**"]
     },
     "lint": { "dependsOn": ["^lint"], "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/.oxlintrc.json"] },
-    "format": { "dependsOn": ["^format"] },
+    "format": { "dependsOn": ["^format"], "cache": false },
     "typecheck": { "dependsOn": ["^typecheck"] },
     "content:check": { "inputs": ["src/content/blog/**", "blocks/**"] },
+    "content:studio": { "cache": false, "persistent": true },
     "dev": { "cache": false, "persistent": true }
   }
 }
