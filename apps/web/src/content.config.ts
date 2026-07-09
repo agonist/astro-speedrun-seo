@@ -19,7 +19,16 @@ const blog = defineCollection({
     // and a diverging frontmatter slug would make the link index lie.
     slug: z.string().optional(),
     locale: z.enum(locales).optional(),
-    linksTo: z.array(z.string()).default([]),
+    // A target is a slug, or `{ slug, locale }` for deliberate cross-locale
+    // links (e.g. FR posts linking to an EN-only post served via fallback).
+    linksTo: z
+      .array(
+        z.union([
+          z.string(),
+          z.object({ slug: z.string(), locale: z.enum(locales).optional() }),
+        ])
+      )
+      .default([]),
     aliases: z.array(z.string()).default([]),
     keywords: z
       .object({
