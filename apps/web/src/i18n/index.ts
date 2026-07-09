@@ -15,6 +15,11 @@ export function useTranslations(locale: Locale) {
   }
 }
 
+/** Path of a locale's RSS feed: "/rss.xml" or "/<locale>/rss.xml". */
+export function rssPath(locale: Locale): string {
+  return locale === defaultLocale ? "/rss.xml" : `/${locale}/rss.xml`
+}
+
 /** Build a locale-aware path: localePath("fr", "blog/post") → "/fr/blog/post/". */
 export function localePath(locale: Locale, path = ""): string {
   const clean = path.replace(/^\/+|\/+$/g, "")

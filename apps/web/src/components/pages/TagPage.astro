@@ -7,6 +7,7 @@ import {
   useTranslations,
   type Locale,
 } from "../../i18n"
+import { getTags } from "../../lib/content"
 import { SITE } from "../../site.config"
 import PostCard from "../PostCard.astro"
 
@@ -19,14 +20,22 @@ interface Props {
 const { locale, tag, posts } = Astro.props
 const t = useTranslations(locale)
 const path = `blog/tags/${tag}`
+
+// A tag page only exists in locales whose post set uses the tag — alternates
+// and the switcher must not point at unbuilt pages.
+const tagLocales: Locale[] = []
+for (const candidate of locales) {
+  if ((await getTags(candidate)).has(tag)) tagLocales.push(candidate)
+}
 ---
 
 <BaseLayout
   locale={locale}
   title={`${t("blog.taggedWith")} #${tag}`}
-  description={t("blog.description")}
+  description={`${t("blog.taggedWith")} #${tag} — ${t("blog.description")}`}
   switcherPath={path}
-  alternates={getAlternates(path, locales, SITE.url)}
+  availableLocales={tagLocales}
+  alternates={getAlternates(path, tagLocales, SITE.url)}
 >
   <section class="py-16">
     <h1 class="text-4xl font-bold tracking-tight">

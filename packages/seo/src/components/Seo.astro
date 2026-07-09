@@ -37,7 +37,8 @@ const fullTitle = title === siteName ? title : `${title} · ${siteName}`
 
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
-<link rel="canonical" href={canonical} />
+{/* A noindex page must not advertise a canonical — conflicting signals. */}
+{!noindex && <link rel="canonical" href={canonical} />}
 {noindex && <meta name="robots" content="noindex" />}
 
 {
