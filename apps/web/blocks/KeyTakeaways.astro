@@ -8,7 +8,16 @@ interface Props {
   title?: string
 }
 
-const { node, title } = Astro.props
+const { node, ctx, title } = Astro.props
+
+// listItems() yields plain text: render each item's inline markdown
+// (code spans, links, emphasis) and drop the renderer's paragraph wrapper.
+const items = await Promise.all(
+  node.data.items.map(async (item) => {
+    const html = await ctx.renderMarkdown(item.text)
+    return html.replace(/^\s*<p>/, "").replace(/<\/p>\s*$/, "")
+  })
+)
 ---
 
 <section class="not-prose my-8 rounded-lg border border-border bg-muted/40 p-5">
@@ -21,12 +30,12 @@ const { node, title } = Astro.props
   }
   <ul class="space-y-2">
     {
-      node.data.items.map((item) => (
+      items.map((html) => (
         <li class="flex gap-2 text-sm leading-relaxed text-foreground">
           <span aria-hidden="true" class="text-muted-foreground">
             →
           </span>
-          {item.text}
+          <span set:html={html} />
         </li>
       ))
     }

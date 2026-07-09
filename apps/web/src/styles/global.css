@@ -1,2 +1,18 @@
 @import "@workspace/ui/globals.css";
 @plugin "@tailwindcss/typography";
+
+/*
+ * Inline code as a chip, everywhere: prose and not-prose block bodies
+ * (callouts, FAQ answers) share one style. Excludes code inside <pre>
+ * (fenced blocks are styled by shiki). Deliberately unlayered — it must
+ * override the typography plugin's utility-layer code styles (literal
+ * backtick pseudo-elements, 600 weight).
+ */
+:not(pre) > code {
+  @apply rounded bg-muted px-1.5 py-0.5 font-mono text-[0.875em] font-medium text-foreground;
+}
+
+.prose code::before,
+.prose code::after {
+  content: none;
+}

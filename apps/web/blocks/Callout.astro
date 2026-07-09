@@ -28,7 +28,7 @@ const accents = {
   {title && <p class="mb-1 text-sm font-semibold text-foreground">{title}</p>}
   {!title && <span class="sr-only">{type}</span>}
   <div
-    class="text-sm leading-relaxed text-muted-foreground [&_a]:underline [&_code]:text-foreground"
+    class="text-sm leading-relaxed text-muted-foreground [&_a]:underline"
     set:html={html}
   />
 </aside>
