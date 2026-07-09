@@ -5,7 +5,14 @@ import { glossaryTerms } from "./data/glossary"
 import { locales } from "./i18n/locales"
 
 const blog = defineCollection({
-  loader: glob({ pattern: "**/[^_]*.md", base: "./src/content/blog" }),
+  // generateId pins entry ids to the file path ("<locale>/<slug>"). Without
+  // it the glob loader would use the frontmatter `slug` (the contentbit
+  // link-graph identity) as the id, colliding EN/FR translations.
+  loader: glob({
+    pattern: "**/[^_]*.md",
+    base: "./src/content/blog",
+    generateId: ({ entry }) => entry.replace(/\.md$/, ""),
+  }),
   schema: z.object({
     title: z.string(),
     description: z.string(),

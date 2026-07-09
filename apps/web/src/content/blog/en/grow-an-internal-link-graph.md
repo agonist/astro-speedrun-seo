@@ -8,6 +8,7 @@ slug: grow-an-internal-link-graph
 locale: en
 linksTo:
   - ship-a-pseo-section
+  - review-content-with-studio-and-doctor
 keywords:
   primary: internal link graph markdown
   secondary: [validated internal links, frontmatter links seo]
@@ -31,6 +32,7 @@ slug: grow-an-internal-link-graph
 locale: en
 linksTo:
   - ship-a-pseo-section
+  - review-content-with-studio-and-doctor
 keywords:
   primary: internal link graph markdown
   secondary: [validated internal links, frontmatter links seo]

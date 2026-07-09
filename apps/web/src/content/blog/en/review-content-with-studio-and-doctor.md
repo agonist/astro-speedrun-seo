@@ -8,6 +8,7 @@ slug: review-content-with-studio-and-doctor
 locale: en
 linksTo:
   - grow-an-internal-link-graph
+  - let-an-agent-write-your-content
 keywords:
   primary: content health audit markdown
   secondary: [content quality dashboard, seo contract for posts]
@@ -45,7 +46,7 @@ Doctor reads the content once and runs everything — block validation, link val
 Validation errors, link errors, orphans, thin sections, block-less documents, frontmatter drift, structural imbalance, SEO contract misses. Broken always outranks improvable.
 :::
 
-The ranking is the point. A dangling link ships a 404; a thin section ships a weak page; a missing `key-takeaways` block is a suggestion. Doctor never edits files — it hands you the plan and stops. For CI and agents, `--json` prints the same findings as stable, structured data, and `--strict-warnings` / `--strict-seo` turn categories of findings into failing exit codes when you're ready to enforce them.
+The ranking is the point. A dangling link ships a 404; a thin section ships a weak page; a missing `key-takeaways` block is a suggestion. Doctor never edits files — it hands you the plan and stops. For CI and [agents](/blog/let-an-agent-write-your-content/), `--json` prints the same findings as stable, structured data, and `--strict-warnings` / `--strict-seo` turn categories of findings into failing exit codes when you're ready to enforce them.
 
 ## The SEO contract
 
