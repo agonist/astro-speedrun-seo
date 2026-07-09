@@ -14,6 +14,19 @@ const blog = defineCollection({
     tags: z.array(z.string()).default([]),
     author: reference("authors"),
     draft: z.boolean().default(false),
+    // contentbit link-graph fields — read by `contentbit links` / `doctor`.
+    // `slug` must mirror the filename: Astro derives routes from the file id,
+    // and a diverging frontmatter slug would make the link index lie.
+    slug: z.string().optional(),
+    locale: z.enum(locales).optional(),
+    linksTo: z.array(z.string()).default([]),
+    aliases: z.array(z.string()).default([]),
+    keywords: z
+      .object({
+        primary: z.string().optional(),
+        secondary: z.array(z.string()).default([]),
+      })
+      .optional(),
   }),
 })
 
