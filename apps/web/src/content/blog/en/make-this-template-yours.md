@@ -5,6 +5,7 @@ pubDate: 2026-07-08
 tags: ["getting-started", "onboarding"]
 author: jane-doe
 slug: make-this-template-yours
+key: make-this-template-yours
 locale: en
 linksTo: [write-content-with-typed-blocks, ship-a-pseo-section]
 keywords:

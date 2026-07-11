@@ -5,6 +5,7 @@ pubDate: 2026-07-06
 tags: ["programmatic-seo", "internal-linking"]
 author: jane-doe
 slug: ship-a-pseo-section
+key: ship-a-pseo-section
 locale: en
 linksTo: [make-this-template-yours, grow-an-internal-link-graph]
 keywords:

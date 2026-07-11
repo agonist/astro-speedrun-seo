@@ -5,6 +5,7 @@ pubDate: 2026-07-09
 tags: ["internal-linking", "seo"]
 author: jane-doe
 slug: grow-an-internal-link-graph
+key: grow-an-internal-link-graph
 locale: en
 linksTo:
   - ship-a-pseo-section
@@ -38,7 +39,7 @@ keywords:
   secondary: [validated internal links, frontmatter links seo]
 ```
 
-A markdown link in prose is a string that happens to look like a URL — rename the target file and it 404s silently. A `linksTo` entry is a claim the validator checks: the slug must exist, in the right locale, with no duplicates. In this template link identity is `(locale, slug)` — the `--link-resolve same-locale-slug` flag in the `content:*` scripts — so `en` and `fr` versions of a post share a slug without colliding.
+A markdown link in prose is a string that happens to look like a URL — rename the target file and it 404s silently. A `linksTo` entry is a claim the validator checks: the slug must exist, in the right locale, with no duplicates. In this template link identity is `(locale, slug)` — configured once as `same-locale-slug` in `contentbit.config.ts` — so `en` and `fr` versions of a post share a slug without colliding.
 
 ## Build the index
 
@@ -56,7 +57,7 @@ Three failure modes turn from silent decay into diagnostics:
 - **Duplicate slugs** — two files claiming the same `(locale, slug)` identity is an error on both.
 - **Orphans** — a page nothing links to gets a warning. Every post in this series earns its inbound links; the warning is how you notice the one that didn't.
 
-Cross-locale links are the honest edge case: the French posts link to the [pSEO post](/blog/ship-a-pseo-section/), which has no French version. They declare it explicitly — `{ slug: ship-a-pseo-section, locale: en }` — and the validator flags it as a warning, which is exactly right: locale fallback serves the English original there on purpose, and the warning documents the decision instead of hiding it.
+Locale fallback is a navigation concern rather than a graph edge. The French posts visibly link to the pSEO post's `/fr/blog/ship-a-pseo-section/` fallback URL, but they do not add the English page to `linksTo`: the validated graph remains locale-scoped while Astro serves the English original with its canonical pointing home. `scripts/doctor-policy.mjs` records that fallback model explicitly, so an unrelated cross-locale edge still fails CI.
 
 There's also a repair mode: `pnpm content:links --fix` rewrites `linksTo` entries that point at a page's declared `aliases` (old slugs after a rename). It never invents links and never removes anything — healing, not authoring.
 

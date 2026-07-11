@@ -6,6 +6,8 @@
   "scripts": {
     "lint": "oxlint -c ../../.oxlintrc.json .",
     "format": "prettier --write \"**/*.{ts,astro}\"",
+    "format:check": "prettier --check \"**/*.{ts,astro}\"",
+    "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
   "exports": {
@@ -27,6 +29,7 @@
     "@types/node": "^24",
     "astro": "^7",
     "oxlint": "^1.73.0",
-    "typescript": "~6"
+    "typescript": "~6",
+    "vitest": "^4.1.8"
   }
 }

@@ -4,6 +4,11 @@ A monorepo starter template with everything pre-wired for **programmatic SEO**:
 fully static Astro site, en/fr i18n, build-time OG images, llms.txt, robots.txt,
 i18n sitemap, per-locale RSS — with all SEO primitives in a reusable package.
 
+This is the production-shaped Astro reference implementation for
+[Contentbit](https://contentbit.dev/). Contentbit owns the content contracts and
+validation workflow; this repository demonstrates how those interfaces fit into
+a complete multilingual site.
+
 ## Stack
 
 Astro 7 (SSG) · React 19 · Tailwind 4 · shadcn/ui · contentbit · oxlint · Prettier · Turborepo · pnpm
@@ -23,6 +28,13 @@ Astro 7 (SSG) · React 19 · Tailwind 4 · shadcn/ui · contentbit · oxlint · 
 ```bash
 pnpm install
 pnpm dev
+```
+
+Before shipping a customization, run the same zero-unexpected-findings gate as
+CI:
+
+```bash
+pnpm check
 ```
 
 ## Make it yours
@@ -64,9 +76,10 @@ A pull-quote with optional attribution.
 :::
 
 :::key-takeaways{title="Key takeaways"}
+
 - Two to six bullet points
 - Rendered as a highlight box
-:::
+  :::
 
 :::faq
 ::faq-item{question="Child blocks use two colons?"}
@@ -76,6 +89,16 @@ Yes — they close implicitly at the next `::faq-item` or the parent `:::`.
 
 A `:::faq` block on a post automatically emits `FAQPage` JSON-LD alongside the
 article's structured data.
+
+`apps/web/contentbit.config.ts` is the shared project interface for the CLI,
+Studio, internal links, SEO contracts, and agent guidance. Change the content
+glob, registry, or locale-resolution policy there instead of repeating flags in
+package scripts.
+
+Doctor is also host-aware: `apps/web/scripts/doctor-policy.mjs` documents the
+few facts supplied outside Markdown—the layout-rendered H1, intentional locale
+fallbacks, and the typed glossary route. CI accepts only those exact findings;
+every new Doctor finding fails `pnpm check`.
 
 **Adding a block:** define it in `apps/web/blocks/registry.ts` (`defineBlock` with a
 zod props schema and a content model), create a component in `apps/web/blocks/`, and
@@ -89,14 +112,16 @@ pnpm content:studio   # read-only dashboard: content health, block usage, previe
 
 ## Commands
 
-| Command | |
-| --- | --- |
-| `pnpm dev` | dev server |
-| `pnpm build` | static production build |
-| `pnpm lint` | oxlint |
-| `pnpm format` | prettier |
-| `pnpm typecheck` | astro check + tsc |
-| `pnpm content:check` | validate contentbit blocks in blog posts |
-| `pnpm content:studio` | local content dashboard (health, blocks, links) |
-| `pnpm content:links` | build/heal the internal-link index from post frontmatter |
+| Command               |                                                                             |
+| --------------------- | --------------------------------------------------------------------------- |
+| `pnpm check`          | complete release-readiness CI gate                                          |
+| `pnpm dev`            | dev server                                                                  |
+| `pnpm build`          | static production build                                                     |
+| `pnpm lint`           | oxlint                                                                      |
+| `pnpm format`         | prettier                                                                    |
+| `pnpm test`           | SEO behavior and Doctor-policy tests                                        |
+| `pnpm typecheck`      | astro check + tsc                                                           |
+| `pnpm content:check`  | validate contentbit blocks in blog posts                                    |
+| `pnpm content:studio` | local content dashboard (health, blocks, links)                             |
+| `pnpm content:links`  | build/heal the internal-link index from post frontmatter                    |
 | `pnpm content:doctor` | ranked content repair plan (validation, links, thin sections, SEO contract) |

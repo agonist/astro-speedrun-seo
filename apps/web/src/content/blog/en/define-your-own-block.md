@@ -5,6 +5,7 @@ pubDate: 2026-07-09
 tags: ["content", "blocks", "customization"]
 author: alex-martin
 slug: define-your-own-block
+key: define-your-own-block
 locale: en
 linksTo: [write-content-with-typed-blocks]
 keywords:
