@@ -5,6 +5,7 @@ pubDate: 2026-07-09
 tags: ["agents", "content", "workflow"]
 author: alex-martin
 slug: let-an-agent-write-your-content
+key: let-an-agent-write-your-content
 locale: en
 linksTo:
   - write-content-with-typed-blocks

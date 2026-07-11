@@ -5,12 +5,10 @@ pubDate: 2026-07-08
 tags: ["getting-started", "onboarding"]
 author: jane-doe
 slug: make-this-template-yours
+key: make-this-template-yours
 locale: fr
-# ship-a-pseo-section has no French version (locale fallback serves the EN
-# original), so the link declares its target locale explicitly.
 linksTo:
   - write-content-with-typed-blocks
-  - { slug: ship-a-pseo-section, locale: en }
 keywords:
   primary: template astro seo
   secondary: [déployer un blog astro, configuration du site]

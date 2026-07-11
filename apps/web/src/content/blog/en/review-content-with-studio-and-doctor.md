@@ -5,6 +5,7 @@ pubDate: 2026-07-09
 tags: ["content", "tooling"]
 author: alex-martin
 slug: review-content-with-studio-and-doctor
+key: review-content-with-studio-and-doctor
 locale: en
 linksTo:
   - grow-an-internal-link-graph

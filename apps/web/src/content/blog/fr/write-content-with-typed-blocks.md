@@ -5,10 +5,10 @@ pubDate: 2026-07-07
 tags: ["content", "blocks"]
 author: alex-martin
 slug: write-content-with-typed-blocks
+key: write-content-with-typed-blocks
 locale: fr
 linksTo:
   - make-this-template-yours
-  - { slug: ship-a-pseo-section, locale: en }
 keywords:
   primary: blocs markdown typés
   secondary: [blocs contentbit, contenu markdown validé]

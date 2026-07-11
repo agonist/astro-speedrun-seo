@@ -5,6 +5,7 @@ pubDate: 2026-07-07
 tags: ["content", "blocks"]
 author: alex-martin
 slug: write-content-with-typed-blocks
+key: write-content-with-typed-blocks
 locale: en
 linksTo: [ship-a-pseo-section, define-your-own-block]
 keywords:

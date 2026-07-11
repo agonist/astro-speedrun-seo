@@ -25,6 +25,8 @@ const blog = defineCollection({
     // `slug` must mirror the filename: Astro derives routes from the file id,
     // and a diverging frontmatter slug would make the link index lie.
     slug: z.string().optional(),
+    // Stable identity shared by translations of the same page.
+    key: z.string().optional(),
     locale: z.enum(locales).optional(),
     // A target is a slug, or `{ slug, locale }` for deliberate cross-locale
     // links (e.g. FR posts linking to an EN-only post served via fallback).

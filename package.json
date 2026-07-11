@@ -3,6 +3,7 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
+    "check": "turbo lint format:check typecheck test content:check content:doctor build --ui stream",
     "build": "turbo build",
     "dev": "turbo dev",
     "lint": "turbo lint",
@@ -10,7 +11,9 @@
     "content:studio": "turbo content:studio",
     "content:links": "turbo content:links --ui stream",
     "content:doctor": "turbo content:doctor --ui stream",
-    "format": "turbo format",
+    "format": "prettier --write README.md AGENTS.md package.json turbo.json tsconfig.json pnpm-workspace.yaml .oxlintrc.json .prettierrc \".github/**/*.yml\" docs/superpowers/specs/2026-07-11-v1-reference-hardening.md && turbo format",
+    "format:check": "prettier --check README.md AGENTS.md package.json turbo.json tsconfig.json pnpm-workspace.yaml .oxlintrc.json .prettierrc \".github/**/*.yml\" docs/superpowers/specs/2026-07-11-v1-reference-hardening.md && turbo format:check",
+    "test": "turbo test",
     "typecheck": "turbo typecheck"
   },
   "devDependencies": {
