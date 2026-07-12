@@ -51,7 +51,7 @@ The ranking is the point. A dangling link ships a 404; a thin section ships a we
 
 ## The SEO contract
 
-Doctor's last category comes from `apps/web/contentbit.seo.config.ts`, which declares what a finished post looks like — not as prose guidelines, but as checkable rules:
+Doctor's last category comes from `apps/web/contentbit.seo.config.ts`, referenced by the shared `apps/web/contentbit.config.ts`. The SEO config declares what a finished post looks like — not as prose guidelines, but as checkable rules:
 
 ```ts
 pageTypes: {
