@@ -1,72 +1,83 @@
 # astro-speedrun-seo
 
-A monorepo starter template with everything pre-wired for **programmatic SEO**:
-fully static Astro site, en/fr i18n, build-time OG images, llms.txt, robots.txt,
-i18n sitemap, per-locale RSS — with all SEO primitives in a reusable package.
+A production-shaped Astro template for multilingual, programmatic SEO. It
+ships a fully static site with en/fr routes, typed Markdown content, build-time
+social images, structured data, localized feeds, llms.txt, robots.txt, and an
+i18n sitemap.
 
-This is the production-shaped Astro reference implementation for
-[Contentbit](https://contentbit.dev/). Contentbit owns the content contracts and
-validation workflow; this repository demonstrates how those interfaces fit into
-a complete multilingual site.
+This is the reference application for [Contentbit](https://contentbit.dev/).
+Contentbit owns portable content contracts, validation, briefs, links, Doctor,
+and Studio. This repository shows how a real Astro host turns those contracts
+into routes, metadata, feeds, images, and deployable pages.
 
-## Stack
+Use this template when you want the complete application. If you only need
+typed Markdown and a renderer in an existing project, start with the
+[Contentbit tutorial](https://contentbit.dev/docs).
 
-Astro 7 (SSG) · React 19 · Tailwind 4 · shadcn/ui · contentbit · oxlint · Prettier · Turborepo · pnpm
-
-## Structure
-
-- `apps/web` — the site: landing, blog (Markdown + contentbit blocks + authors), glossary (example programmatic section), all SEO endpoints
-- `packages/ui` — shared UI components (shadcn/ui)
-- `packages/seo` — reusable SEO primitives:
-  - `<Seo />` head component (canonical, OG/Twitter, hreflang)
-  - JSON-LD builders typed with schema-dts
-  - satori OG image templates + `createOgImageEndpoint()`
-  - llms.txt / robots.txt / RSS builders
-
-## Getting started
+## Fast start
 
 ```bash
 pnpm install
 pnpm dev
 ```
 
-Before shipping a customization, run the same zero-unexpected-findings gate as
-CI:
+Open the local URL printed by Astro. Before making changes, prove that your
+environment passes the same gate as CI:
 
 ```bash
 pnpm check
 ```
 
-## Make it yours
+That one command covers formatting, linting, types, tests, strict content
+validation, the host-aware Doctor policy, and a production build.
+
+## Make it yours: first production pass
 
 1. Edit `apps/web/src/site.config.ts` (URL, name, twitter handle)
-2. Replace sample content in `apps/web/src/content/` (blog, authors)
+2. Replace sample content in `apps/web/src/content/` (blog and authors)
 3. Replace the example dataset in `apps/web/src/data/glossary.ts`
-4. Adjust dictionaries in `apps/web/src/i18n/`
+4. Adjust dictionaries and locales in `apps/web/src/i18n/`
+5. Replace visual branding and navigation in `apps/web/src/components/`
+6. Run `pnpm content:doctor`, review with `pnpm content:studio`, then run
+   `pnpm check`
 
-## Adding a programmatic section
+Treat the glossary as an executable example, not required architecture. Keep
+it when its dataset and routes resemble the section you plan to ship; otherwise
+replace or remove it deliberately.
 
-Copy the glossary pattern: a typed dataset in `src/data/`, a collection in
-`src/content.config.ts`, two route files per locale, and an OG endpoint under
-`src/pages/og/`. Sitemap and hreflang pick it up automatically; add the new section to `src/pages/llms.txt.ts`.
+## Content workflow
 
-## Adding a locale
+Blog posts are plain Markdown in
+`apps/web/src/content/blog/<locale>/`—no MDX and no component imports. Rich
+elements use typed Contentbit directive blocks. The registry validates them at
+build time, Astro components render them, and the source stays readable in any
+editor.
 
-1. Add it to `locales` in `apps/web/src/i18n/locales.ts` and `astro.config.ts`
-2. Create the dictionary file (the type errors guide you)
-3. Create `src/pages/<locale>/...` route files (copy the `fr` tree)
-4. Add translated content folders — untranslated entries fall back to English
+The shared project interface is `apps/web/contentbit.config.ts`. It defines the
+content glob, block registry, locale-aware link identity, and the path to
+`contentbit.seo.config.ts`. The SEO config defines page-family contracts and
+planned pages; it is intentionally separate because those rules describe
+content, not command discovery.
 
-## Writing content
+Use this loop for every meaningful content change:
 
-Blog posts are plain Markdown in `apps/web/src/content/blog/<locale>/` — no MDX. Rich
-elements use [contentbit](https://contentbit.dev/) typed directive blocks: validated
-against a schema at build time, rendered by Astro components, and still readable as
-plain text in any editor. Invalid blocks fail the build, not the reader.
+```bash
+pnpm content:doctor  # ranked repair plan; new findings fail the policy
+pnpm content:studio  # local, read-only human review surface
+pnpm check           # complete shipping gate
+```
 
-Four blocks ship with the template:
+`apps/web/scripts/doctor-policy.mjs` is host-aware. It allows only documented
+facts supplied outside Markdown: the layout-rendered H1, intended English
+fallback coverage, and the typed glossary route. A new or changed finding fails
+CI until you fix it or explicitly update the policy with a reason.
 
-```markdown
+## Typed blocks
+
+The registry contains five author-facing blocks plus the child-only
+`faq-item`: `callout`, `quote`, `key-takeaways`, `stat`, and `faq`.
+
+```md
 :::callout{type="tip" title="Optional title"}
 Body is regular Markdown. Types: `tip`, `note`, `warning`.
 :::
@@ -81,6 +92,10 @@ A pull-quote with optional attribution.
 - Rendered as a highlight box
   :::
 
+:::stat{value="5" label="author-facing blocks"}
+Optional context is ordinary Markdown.
+:::
+
 :::faq
 ::faq-item{question="Child blocks use two colons?"}
 Yes — they close implicitly at the next `::faq-item` or the parent `:::`.
@@ -90,38 +105,82 @@ Yes — they close implicitly at the next `::faq-item` or the parent `:::`.
 A `:::faq` block on a post automatically emits `FAQPage` JSON-LD alongside the
 article's structured data.
 
-`apps/web/contentbit.config.ts` is the shared project interface for the CLI,
-Studio, internal links, SEO contracts, and agent guidance. Change the content
-glob, registry, or locale-resolution policy there instead of repeating flags in
-package scripts.
+To add a block, define its schema and content model in
+`apps/web/blocks/registry.ts`, create an Astro component in
+`apps/web/blocks/`, and add it to `blockComponents` in
+`apps/web/src/lib/contentbit.ts`. The component map must cover every registered
+block, so a half-wired block fails during development and build.
 
-Doctor is also host-aware: `apps/web/scripts/doctor-policy.mjs` documents the
-few facts supplied outside Markdown—the layout-rendered H1, intentional locale
-fallbacks, and the typed glossary route. CI accepts only those exact findings;
-every new Doctor finding fails `pnpm check`.
+## Extend the SEO architecture
 
-**Adding a block:** define it in `apps/web/blocks/registry.ts` (`defineBlock` with a
-zod props schema and a content model), create a component in `apps/web/blocks/`, and
-map it in `blockComponents` in `apps/web/src/lib/contentbit.ts` — the map must cover
-every registered block. The registry drives both rendering and the CLI gate:
+### Add a programmatic section
 
-```sh
-pnpm content:check    # validates all posts against the registry
-pnpm content:studio   # read-only dashboard: content health, block usage, previews
-```
+Copy the glossary pattern: a typed dataset in `apps/web/src/data/`, a loader in
+`apps/web/src/content.config.ts`, route files for each locale, and an OG endpoint
+under `apps/web/src/pages/og/`. Sitemap and hreflang discover generated routes;
+add the new section to `apps/web/src/pages/llms.txt.ts`.
+
+### Add a locale
+
+1. Add it to `locales` in `apps/web/src/i18n/locales.ts` and `astro.config.ts`.
+2. Create its dictionary file; TypeScript identifies missing keys.
+3. Copy the existing locale route tree under `apps/web/src/pages/<locale>/`.
+4. Add translated content folders. Entries without a translation fall back to
+   English by design.
+
+### Reuse SEO primitives
+
+`packages/seo` owns framework-facing primitives shared by the site:
+
+- `<Seo />` for canonical, Open Graph, Twitter, and hreflang metadata
+- JSON-LD builders typed with `schema-dts`
+- Satori templates and `createOgImageEndpoint()`
+- llms.txt, robots.txt, and localized RSS builders
+
+Behavior tests cover these outputs. Keep application policy in `apps/web` and
+generic builders in `packages/seo`.
+
+## Learn the template in order
+
+The example blog doubles as executable onboarding. Read the articles in this
+order; each one builds on the repository state you already have:
+
+1. [Make this template yours](apps/web/src/content/blog/en/make-this-template-yours.md)
+2. [Write content with typed blocks](apps/web/src/content/blog/en/write-content-with-typed-blocks.md)
+3. [Define your own block](apps/web/src/content/blog/en/define-your-own-block.md)
+4. [Grow an internal-link graph](apps/web/src/content/blog/en/grow-an-internal-link-graph.md)
+5. [Review content with Studio and Doctor](apps/web/src/content/blog/en/review-content-with-studio-and-doctor.md)
+6. [Let an agent write your content](apps/web/src/content/blog/en/let-an-agent-write-your-content.md)
+7. [Ship a programmatic SEO section](apps/web/src/content/blog/en/ship-a-pseo-section.md)
+
+The same articles render under `/blog/<slug>/` in the running template.
+
+For portable Contentbit behavior, use the
+[Contentbit documentation](https://contentbit.dev/docs). In particular:
+
+- [project configuration](https://contentbit.dev/docs/guides/project-config)
+- [programmatic SEO workflow](https://contentbit.dev/docs/guides/programmatic-seo)
+- [Content Doctor](https://contentbit.dev/docs/guides/doctor)
+- [Astro rendering](https://contentbit.dev/docs/guides/astro)
+
+## Repository structure
+
+- `apps/web` — site routes, content, blocks, metadata endpoints, and host policy
+- `packages/seo` — reusable SEO components, schemas, feeds, and image builders
+- `packages/ui` — shared shadcn/ui components
 
 ## Commands
 
-| Command               |                                                                             |
-| --------------------- | --------------------------------------------------------------------------- |
-| `pnpm check`          | complete release-readiness CI gate                                          |
-| `pnpm dev`            | dev server                                                                  |
-| `pnpm build`          | static production build                                                     |
-| `pnpm lint`           | oxlint                                                                      |
-| `pnpm format`         | prettier                                                                    |
-| `pnpm test`           | SEO behavior and Doctor-policy tests                                        |
-| `pnpm typecheck`      | astro check + tsc                                                           |
-| `pnpm content:check`  | validate contentbit blocks in blog posts                                    |
-| `pnpm content:studio` | local content dashboard (health, blocks, links)                             |
-| `pnpm content:links`  | build/heal the internal-link index from post frontmatter                    |
-| `pnpm content:doctor` | ranked content repair plan (validation, links, thin sections, SEO contract) |
+| Command               | Purpose                                            |
+| --------------------- | -------------------------------------------------- |
+| `pnpm check`          | Complete release-readiness and CI gate.            |
+| `pnpm dev`            | Start the Astro development server.                |
+| `pnpm build`          | Build the static production site.                  |
+| `pnpm lint`           | Run Oxlint across workspaces.                      |
+| `pnpm format`         | Format maintained source and active documentation. |
+| `pnpm test`           | Test SEO behavior and the Doctor policy.           |
+| `pnpm typecheck`      | Run Astro and TypeScript checks.                   |
+| `pnpm content:check`  | Validate blog content and typed blocks strictly.   |
+| `pnpm content:studio` | Open the local content dashboard.                  |
+| `pnpm content:links`  | Build or heal the internal-link index.             |
+| `pnpm content:doctor` | Run the host-aware ranked content repair plan.     |
